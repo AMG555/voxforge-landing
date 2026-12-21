@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero-Shot Voice Cloning Locally with Rust &amp; Qwen3-TTS — VoxForge</title>
+  <meta name="description" content="Learn how to run zero-shot voice cloning locally from a 3-second reference clip using VoxForge, Qwen3-TTS, 80Hz Butterworth filtering, and adaptive VAD.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.dev/blog/zero-shot-voice-cloning-locally-rust-qwen3-tts.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Zero-Shot Voice Cloning Locally with Rust and Qwen3-TTS",
+        "description": "How to extract 512-D speaker embeddings from 3 seconds of reference audio locally with VoxForge.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.dev/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.dev/blog/zero-shot-voice-cloning-locally-rust-qwen3-tts.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Zero-Shot Voice Cloning Locally", "item": "https://voxforge.dev/blog/zero-shot-voice-cloning-locally-rust-qwen3-tts.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="24" height="24">
+        <span>VoxForge</span>
+      </a>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">Voice Cloning</div>
+    <h1>Zero-Shot Voice Cloning Locally with Rust &amp; Qwen3-TTS</h1>
+    <div class="article-meta">
+      <span>Published 2026-12-21</span>
+      <span>5 min read</span>
+      <span>Qwen3-TTS · DSP · Privacy</span>
+    </div>
+
+    <article class="article-body">
+      <p>
+        Traditional voice cloning required minutes of studio audio and hours of fine-tuning. With zero-shot reference cloning,
+        modern models extract speaker identity from roughly 3 seconds of clean speech and synthesize new lines immediately.
+      </p>
+
+      <h2>Audio preprocessing matters more than model size</h2>
+      <p>
+        Poor reference clips introduce room rumble, plosives, and silence bias. VoxForge preprocesses incoming reference audio
+        before embedding extraction using:
+      </p>
+      <ul>
+        <li><strong>80Hz Butterworth high-pass filtering</strong> to strip desk rumble and HVAC hum.</li>
+        <li><strong>Adaptive energy VAD</strong> to isolate active speech segments automatically.</li>
+        <li><strong>Peak normalization (-0.5 dBFS)</strong> for consistent loudness across profiles.</li>
+      </ul>
+
+      <h2>Portable <code>.voxpersona</code> bundles &amp; verification</h2>
+      <p>
+        Once extracted, speaker embeddings can be blended with spherical linear interpolation (SLERP) via
+        <code>POST /v1/voices/profiles/blend</code> or verified across 5 acoustic dimensions using
+        <code>POST /v1/voices/verify</code>. Bundles export cleanly as portable <code>.voxpersona</code> files without
+        uploading raw recordings to external servers.
+      </p>
+
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Clone voices locally with zero telemetry</h3>
+        <p style="margin-bottom:16px;">Download VoxForge v0.13.2 for Windows, macOS Universal, or Linux.</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Back to VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

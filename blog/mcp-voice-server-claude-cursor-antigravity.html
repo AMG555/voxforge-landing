@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Voice Server for Claude Desktop, Cursor &amp; Antigravity — VoxForge</title>
+  <meta name="description" content="Connect AI coding agents to a local 19-tool Model Context Protocol (MCP) speech server with VoxForge. Supports stdio, Streamable HTTP, TTS, cloning, and Whisper ASR.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.dev/blog/mcp-voice-server-claude-cursor-antigravity.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "MCP Voice Server for Claude Desktop, Cursor, and Antigravity",
+        "description": "How to add 19 local speech synthesis, voice cloning, and transcription tools to AI agents using VoxForge MCP.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.dev/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.dev/blog/mcp-voice-server-claude-cursor-antigravity.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "MCP Voice Server Guide", "item": "https://voxforge.dev/blog/mcp-voice-server-claude-cursor-antigravity.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="24" height="24">
+        <span>VoxForge</span>
+      </a>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">MCP Integration</div>
+    <h1>MCP Voice Server for Claude Desktop, Cursor &amp; Antigravity</h1>
+    <div class="article-meta">
+      <span>Published 2026-12-21</span>
+      <span>5 min read</span>
+      <span>MCP · JSON-RPC 2.0 · AI Agents</span>
+    </div>
+
+    <article class="article-body">
+      <p>
+        Giving AI agents direct access to speech synthesis, voice cloning, transcription, and audio watermarking turns
+        text-only assistants into multimodal production tools. VoxForge includes a built-in JSON-RPC 2.0 Model Context
+        Protocol (MCP) server over both <code>stdio</code> and Streamable HTTP (<code>POST /mcp</code>).
+      </p>
+
+      <h2>Zero-install MCP configuration</h2>
+      <pre><code>{
+  "mcpServers": {
+    "voxforge": {
+      "command": "npx",
+      "args": ["-y", "github:AMG555/VoxForge", "mcp"]
+    }
+  }
+}</code></pre>
+
+      <h2>Available speech tools (19 total)</h2>
+      <p>
+        Agents can call <code>synthesize_speech</code>, <code>clone_voice</code>, <code>refine_voice</code>,
+        <code>transcribe_audio</code>, <code>speech_to_speech</code>, <code>execute_pipeline</code>,
+        <code>manage_pronunciation</code>, <code>embed_watermark</code>, <code>verify_watermark</code>,
+        <code>list_voices</code>, <code>list_models</code>, <code>install_model</code>, and
+        <code>benchmark_engine</code>—alongside 4 resource streams and 2 prompts.
+      </p>
+
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Add local voice tools to your agent</h3>
+        <p style="margin-bottom:16px;">Export the ready-to-paste config directly from the VoxForge Studio navbar.</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Back to VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

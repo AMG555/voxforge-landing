@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenAI-Compatible Local TTS Server Setup Guide — VoxForge</title>
+  <meta name="description" content="Replace the OpenAI /v1/audio/speech endpoint with a fast, local Rust TTS server using VoxForge. Includes cURL, Python OpenAI SDK, and Docker examples.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.dev/blog/openai-compatible-local-tts-server-guide.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "OpenAI-Compatible Local TTS Server Setup Guide",
+        "description": "How to run a drop-in /v1/audio/speech server locally with VoxForge using Docker, Cargo, or NPX.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.dev/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.dev/blog/openai-compatible-local-tts-server-guide.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "OpenAI-Compatible Local TTS Server Guide", "item": "https://voxforge.dev/blog/openai-compatible-local-tts-server-guide.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="24" height="24">
+        <span>VoxForge</span>
+      </a>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">API Integration</div>
+    <h1>OpenAI-Compatible Local TTS Server Setup Guide</h1>
+    <div class="article-meta">
+      <span>Published 2026-12-21</span>
+      <span>4 min read</span>
+      <span>REST API · Docker · Python</span>
+    </div>
+
+    <article class="article-body">
+      <p>
+        Most apps and automation pipelines already speak the OpenAI Audio Speech schema (<code>POST /v1/audio/speech</code>).
+        VoxForge implements that exact contract on top of a local Rust Axum 0.8 daemon so you can switch from cloud to local
+        by changing a single <code>base_url</code>.
+      </p>
+
+      <h2>1. Start the server with Docker</h2>
+      <pre><code>docker run -d --name voxforge -p 8080:8080 \
+  -v voxforge-data:/app/data \
+  -v voxforge-models:/app/models \
+  ghcr.io/amg555/voxforge:latest</code></pre>
+
+      <h2>2. Call with the official OpenAI Python SDK</h2>
+      <pre><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:8080/v1",
+    api_key="dev-key-123"
+)
+
+response = client.audio.speech.create(
+    model="piper",
+    voice="en_US-lessac-medium",
+    input="Local speech synthesis powered by VoxForge."
+)
+
+response.stream_to_file("speech.wav")</code></pre>
+
+      <h2>3. Automate with n8n or cURL</h2>
+      <p>
+        Because the server exposes a standard Bearer-authenticated REST endpoint alongside WebSocket updates,
+        it integrates cleanly with n8n HTTP Request nodes, backend workers, and local voice assistants.
+      </p>
+
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Deploy VoxForge in one command</h3>
+        <p style="margin-bottom:16px;">Zero-install via <code>npx github:AMG555/VoxForge</code> or grab the prebuilt release binary.</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Go to VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxForge — Local-First Neural TTS &amp; Zero-Shot Voice Cloning Studio</title>
+  <meta name="description" content="Open-source Rust + Tauri v2 desktop app for local-first neural text-to-speech, zero-shot voice cloning, broadcast DSP mastering, visual DAG pipelines, and an OpenAI-compatible API with 19 MCP tools.">
+  <meta name="keywords" content="VoxForge, local text to speech, open source voice cloning, zero-shot voice cloning, neural TTS desktop app, ElevenLabs alternative, Rust TTS server, OpenAI TTS compatible API, MCP voice server, Piper ONNX, Qwen3-TTS, Kokoro TTS">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.dev/">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="icon" type="image/x-icon" href="/assets/voxforge.ico">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VoxForge">
+  <meta property="og:title" content="VoxForge — Local-First Neural TTS &amp; Zero-Shot Voice Cloning Studio">
+  <meta property="og:description" content="Standalone Rust + Tauri v2 desktop workstation for zero-shot voice cloning, multi-engine speech synthesis, broadcast DSP mastering, and AI agent MCP tools. Free and open source.">
+  <meta property="og:url" content="https://voxforge.dev/">
+  <meta property="og:image" content="https://voxforge.dev/assets/screenshots/voice-lab.png">
+  <meta property="og:image:alt" content="VoxForge Voice Lab studio console showing voice roster and language auto-detection">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VoxForge — Local-First Neural TTS &amp; Voice Cloning">
+  <meta name="twitter:description" content="Standalone Rust + Tauri v2 desktop app for zero-shot voice cloning, 130+ locales, visual DAG pipelines, and an OpenAI-compatible speech API.">
+  <meta name="twitter:image" content="https://voxforge.dev/assets/screenshots/voice-lab.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <!-- Structured Data: SoftwareApplication + Organization + WebSite + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://voxforge.dev/#website",
+        "url": "https://voxforge.dev/",
+        "name": "VoxForge",
+        "description": "Open-source, local-first neural speech synthesis and zero-shot voice cloning workstation built in Rust."
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://voxforge.dev/#org",
+        "name": "VoxForge",
+        "url": "https://voxforge.dev/",
+        "logo": "https://voxforge.dev/assets/logo.png",
+        "sameAs": [
+          "https://github.com/AMG555/VoxForge"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "VoxForge",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+        "softwareVersion": "0.13.2",
+        "license": "https://opensource.org/licenses/Apache-2.0",
+        "url": "https://voxforge.dev/",
+        "downloadUrl": "https://github.com/AMG555/VoxForge/releases/latest",
+        "screenshot": "https://voxforge.dev/assets/screenshots/voice-lab.png",
+        "description": "Standalone Rust + Tauri v2 desktop app for local-first neural text-to-speech, zero-shot voice cloning via Qwen3-TTS, Piper C++, Kokoro-82M, broadcast DSP mastering, visual DAG pipelines, and an OpenAI-compatible speech API with a 19-tool MCP server.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Zero-shot voice cloning from 3-second reference audio",
+          "Multi-engine neural TTS (Piper ONNX, Qwen3-TTS, Kokoro-82M, Chatterbox-Turbo, F5-TTS, Edge-TTS)",
+          "OpenAI-compatible /v1/audio/speech REST API",
+          "19-tool Model Context Protocol (MCP) server over stdio and HTTP",
+          "Visual DAG pipeline builder with audiobook checkpointing",
+          "EBU R128 broadcast DSP mastering and brickwall limiter",
+          "23 native script detection and 130+ BCP-47 locales"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is VoxForge completely free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. VoxForge is dual-licensed under Apache-2.0 and MIT. You can run the desktop app, CLI daemon, REST API, and MCP server locally without subscriptions, usage quotas, or accounts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does VoxForge send voice data to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No telemetry or voice recordings are uploaded. Piper, Kokoro, Qwen3-TTS, and Whisper run entirely on your hardware. Only the optional Edge-TTS engine streams requested text to Microsoft's cloud relay; pick a local engine for air-gapped workflows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a dedicated GPU to run VoxForge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The native Rust core and standalone Piper C++ runtime start with zero Python and run fast on CPU with AVX2/AVX-512. NVIDIA CUDA and Apple MPS are automatically detected and used when installing heavier PyTorch sidecar engines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can VoxForge replace the OpenAI TTS API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. VoxForge exposes a drop-in /v1/audio/speech endpoint compatible with the official OpenAI Python SDK, Node SDK, and cURL."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="VoxForge Home">
+        <img src="/assets/logo.svg" alt="" width="24" height="24">
+        <span>VoxForge</span>
+        <span class="brand-tag">v0.13.2</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#workflows">Workflows</a>
+        <a href="#engines">Engines</a>
+        <a href="#api">API &amp; MCP</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-eyebrow">
+            <span class="vf-status">
+              <span class="vf-status-dot" aria-hidden="true"></span>
+              Public Beta v0.13.2
+            </span>
+            <span class="vf-label">Rust + Tauri v2 · Apache-2.0 / MIT</span>
+          </div>
+
+          <h1>Precision local voice cloning and <span class="accent">neural TTS</span> studio.</h1>
+          <p class="hero-sub">
+            Zero-Python core startup with native Piper C++, zero-shot reference cloning via Qwen3-TTS,
+            130+ locales, broadcast DSP mastering, visual DAG pipelines, and a 19-tool MCP server.
+            Runs on your hardware. No telemetry.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="vf-btn vf-btn-primary" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download for Desktop</a>
+            <a class="vf-btn" href="https://github.com/AMG555/VoxForge" rel="noopener">View Source on GitHub</a>
+          </div>
+
+          <div class="hero-install" role="region" aria-label="Quick start command">
+            <code id="cmd-npx"><span class="prompt">$</span>npx github:AMG555/VoxForge</code>
+            <button class="copy-btn" type="button" data-copy="cmd-npx" aria-label="Copy quick start command">Copy</button>
+          </div>
+        </div>
+
+        <div class="spec-strip" aria-label="Key technical specifications">
+          <div class="spec-cell">
+            <div class="spec-val tnum">15 crates</div>
+            <div class="spec-desc">Modular Rust workspace + Tauri v2 app</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val tnum">3 sec</div>
+            <div class="spec-desc">Reference audio for zero-shot cloning</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val tnum">130+</div>
+            <div class="spec-desc">BCP-47 locales &amp; 23 native scripts</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-val tnum">19 tools</div>
+            <div class="spec-desc">Built-in MCP server (stdio + HTTP)</div>
+          </div>
+        </div>
+
+        <!-- Product Proof Screenshots -->
+        <div class="showcase-grid" aria-label="VoxForge desktop studio screenshots">
+          <figure class="frame" style="margin: 0;">
+            <div class="frame-bar">
+              <span>Voice Lab</span>
+              <span class="mono">studio / v0.13.1 build</span>
+            </div>
+            <img src="/assets/screenshots/voice-lab.png" alt="VoxForge Voice Lab showing searchable voice roster, auto-detect language selector, and primary synthesis console" width="1280" height="720" loading="eager">
+            <figcaption class="frame-caption">
+              Searchable voice roster, auto-detect language bar, and single primary synthesis action captured on Windows 11.
+            </figcaption>
+          </figure>
+          <figure class="frame" style="margin: 0;">
+            <div class="frame-bar">
+              <span>Model Catalog</span>
+              <span class="mono">local runtimes / verified</span>
+            </div>
+            <img src="/assets/screenshots/catalog.png" alt="VoxForge Model Catalog showing local runtimes, hardware fit filters, and SHA-256 verified badges" width="1280" height="720" loading="eager">
+            <figcaption class="frame-caption">
+              Hardware fit telemetry, quality filters, and digest-backed Verified badges for every downloadable runtime.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Numbered Workflows (01-07) -->
+    <section id="workflows" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="vf-label vf-label-amber">Workflows</div>
+          <h2>Built like a studio instrument, not a prompt box.</h2>
+          <p>
+            Every workflow runs behind a single OpenAI-compatible daemon and native desktop console—from
+            3-second voice cloning to EBU R128 broadcast mastering.
+          </p>
+        </div>
+
+        <div class="workflow-list">
+          <article class="workflow-card">
+            <div class="wf-head">
+              <span class="wf-num">01</span>
+              <span class="wf-tag">Qwen3-TTS</span>
+            </div>
+            <h3>Zero-Shot Voice Cloning</h3>
+            <p>
+              Extract 512-D neural speaker identity embeddings from 3-second reference audio.
+              Includes 80Hz Butterworth filtering, adaptive energy VAD, peak normalization (-0.5 dBFS),
+              5-axis Director AI controls, and portable <code>.voxpersona</code> bundles.
+            </p>
+            <div class="wf-meta">POST /v1/voices/clone</div>
+          </article>
+
+          <article class="workflow-card">
+            <div class="wf-head">
+              <span class="wf-num">02</span>
+              <span class="wf-tag">Unified API</span>
+            </div>
+            <h3>Multi-Engine Speech Synthesis</h3>
+            <p>
+              Route local neural and cloud speech engines—Piper ONNX, Kokoro-82M, Qwen3-TTS,
+              Chatterbox-Turbo, F5-TTS, OmniVoice, CosyVoice 3, and Edge-TTS—through one
+              tiered scheduler with automatic fallback.
+            </p>
+            <div class="wf-meta">POST /v1/audio/speech</div>
+          </article>
+
+          <article class="workflow-card">
+            <div class="wf-head">
+              <span class="wf-num">03</span>
+              <span class="wf-tag">SLERP</span>
+            </div>
+            <h3>Voice Blend &amp; Biometric Verify</h3>
+            <p>
+              Interpolate continuous acoustic speaker embeddings between two voice profiles using
+              spherical linear interpolation. Verify speaker identity similarity across 5 acoustic
+              dimensions before publishing client deliverables.
+            </p>
+            <div class="wf-meta">POST /v1/voices/profiles/blend · /v1/voices/verify</div>
+          </article>
+
+          <article class="workflow-card">
+            <div class="wf-head">
+              <span class="wf-num">04</span>
+              <span class="wf-tag">DAG Runner</span>
+            </div>
+            <h3>Visual Pipeline &amp; Audiobooks</h3>
+            <p>
+              Infinite node canvas with focal zoom (0.25x to 2.5x), Kahn's topological execution,
+              WSOLA video dubbing time-stretching, multi-node clipboard, and crash-safe audiobook
+              resumption via <code>resume.json</code> checkpoints.
+            </p>
+            <div class="wf-meta">voxforge-pipeline</div>
+          </article>
+
+          <article class="workflow-card">
+            <div class="wf-head">
+              <span class="wf-num">05</span>
+              <span class="wf-tag">EBU R128</span>
+            </div>
+            <h3>Studio Broadcast DSP Mastering</h3>
+            <p>
+              Two-pass LUFS loudness normalization (-16 LUFS voice target), true 5ms look-ahead
+              brickwall limiter, slow phrase leveler with speech gate, room-tone gap filling, and
+              spread-spectrum acoustic watermarking (<code>0x5658</code>).
+            </p>
+            <div class="wf-meta">voxforge-audio</div>
+          </article>
+
+          <article class="workflow-card">
+            <div class="wf-head">
+              <span class="wf-num">06</span>
+              <span class="wf-tag">23 Scripts</span>
+            </div>
+            <h3>Native Script &amp; Locale Routing</h3>
+            <p>
+              Automatic script detection for 23 writing systems—Devanagari, Arabic, CJK, Malayalam,
+              Cyrillic, and Latin—routes input text to the best available voice across 130+ BCP-47
+              locales without manual language switching.
+            </p>
+            <div class="wf-meta">Auto-detect + fallback routing</div>
+          </article>
+
+          <article class="workflow-card span-2">
+            <div class="wf-head">
+              <span class="wf-num">07</span>
+              <span class="wf-tag">JSON-RPC 2.0</span>
+            </div>
+            <h3>Model Context Protocol (MCP) Server for AI Agents</h3>
+            <p>
+              Equip Claude Desktop, Cursor, Google Antigravity, Windsurf, or Roo Code with 19 native
+              speech tools—including <code>synthesize_speech</code>, <code>clone_voice</code>,
+              <code>transcribe_audio</code>, <code>execute_pipeline</code>, <code>embed_watermark</code>,
+              and <code>benchmark_engine</code>—plus 4 resource streams and 2 prompts over
+              <code>stdio</code> or Streamable HTTP (<code>POST /mcp</code>).
+            </p>
+            <div class="wf-meta">npx -y github:AMG555/VoxForge mcp · 1-click config export</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engines Matrix -->
+    <section id="engines" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="vf-label vf-label-amber">Runtimes &amp; Engines</div>
+          <h2>Know exactly which engine leaves the machine.</h2>
+          <p>
+            Local-first by default. Start immediately with the zero-Python Rust core and Piper C++,
+            then add optional PyTorch sidecar engines only if your workflow needs them.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Engine</th>
+                  <th>Execution</th>
+                  <th>Primary Use</th>
+                  <th>Hardware</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="engine-name">Piper C++ / ONNX</td>
+                  <td><span class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Local</span></td>
+                  <td>Zero-Python instant startup, low-latency narration</td>
+                  <td class="mono">CPU (AVX2/512)</td>
+                </tr>
+                <tr>
+                  <td class="engine-name">Qwen3-TTS</td>
+                  <td><span class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Local</span></td>
+                  <td>Zero-shot voice cloning (EN + Mandarin reference)</td>
+                  <td class="mono">CUDA / MPS / CPU</td>
+                </tr>
+                <tr>
+                  <td class="engine-name">Kokoro-82M</td>
+                  <td><span class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Local</span></td>
+                  <td>Lightweight high-naturalness neural speech</td>
+                  <td class="mono">CPU / GPU</td>
+                </tr>
+                <tr>
+                  <td class="engine-name">Chatterbox-Turbo / 23Lang</td>
+                  <td><span class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Local (Sidecar)</span></td>
+                  <td>Expressive multilingual synthesis</td>
+                  <td class="mono">CUDA / MPS</td>
+                </tr>
+                <tr>
+                  <td class="engine-name">F5-TTS / KittenTTS 2</td>
+                  <td><span class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Local (Sidecar)</span></td>
+                  <td>Optional PyTorch neural TTS extensions</td>
+                  <td class="mono">CUDA / MPS</td>
+                </tr>
+                <tr>
+                  <td class="engine-name">Whisper ASR</td>
+                  <td><span class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Local</span></td>
+                  <td>Offline speech transcription &amp; dictation</td>
+                  <td class="mono">CPU / CUDA / MPS</td>
+                </tr>
+                <tr>
+                  <td class="engine-name">Edge-TTS</td>
+                  <td><span class="vf-status"><span class="vf-status-dot amber" aria-hidden="true"></span>Cloud relay</span></td>
+                  <td>130+ BCP-47 locales via Microsoft relay</td>
+                  <td class="mono">Network</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API & MCP Code Tabs -->
+    <section id="api" class="section">
+      <div class="container">
+        <div class="two-col">
+          <div>
+            <div class="vf-label vf-label-amber">Developer Interface</div>
+            <h2 style="margin: 10px 0 14px; font-size: clamp(1.6rem, 2.8vw, 2.15rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.15;">
+              Drop-in OpenAI TTS API &amp; native MCP bridge.
+            </h2>
+            <p style="margin: 0 0 20px; color: var(--vf-text-secondary); font-size: 15px; line-height: 1.65;">
+              Point the official OpenAI SDK, cURL, or n8n workflow at <code>http://localhost:8080/v1</code>
+              and keep synthesis local. Connect your AI coding agent via the zero-install MCP config.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: var(--vf-text-secondary);">
+              <div class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>SQLite default, optional PostgreSQL / Supabase sidecar</div>
+              <div class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>SHA-256 verified atomic binary auto-updater</div>
+              <div class="vf-status"><span class="vf-status-dot" aria-hidden="true"></span>Automated AVX2/AVX-512, CUDA, and MPS profiling</div>
+            </div>
+          </div>
+
+          <div class="code-panel" data-tabs>
+            <div class="code-tabs" role="tablist" aria-label="Integration examples">
+              <div class="tab-group">
+                <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="curl" type="button">cURL</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="python" type="button">Python SDK</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="mcp" type="button">MCP Config</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="docker" type="button">Docker</button>
+              </div>
+              <button class="copy-btn" type="button" data-copy="active-hint" style="display:none;">Copy</button>
+            </div>
+
+            <div class="code-pane is-active" data-pane="curl" role="tabpanel">
+              <pre class="code-body"><code>curl http://localhost:8080/v1/audio/speech \
+  -H "Authorization: Bearer dev-key-123" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "piper",
+    "input": "VoxForge is running locally with hardware acceleration.",
+    "voice": "en_US-lessac-medium",
+    "response_format": "wav",
+    "speed": 1.0
+  }' --output speech.wav</code></pre>
+            </div>
+
+            <div class="code-pane" data-pane="python" role="tabpanel">
+              <pre class="code-body"><code>from openai import OpenAI
+
+client = OpenAI(
+    base_url="http://localhost:8080/v1",
+    api_key="dev-key-123",
+)
+
+response = client.audio.speech.create(
+    model="edge-tts",
+    voice="en-US-AriaNeural",
+    input="Streaming low-latency audio via VoxForge.",
+)
+
+response.stream_to_file("speech.wav")</code></pre>
+            </div>
+
+            <div class="code-pane" data-pane="mcp" role="tabpanel">
+              <pre class="code-body"><code>{
+  "mcpServers": {
+    "voxforge": {
+      "command": "npx",
+      "args": ["-y", "github:AMG555/VoxForge", "mcp"]
+    }
+  }
+}</code></pre>
+            </div>
+
+            <div class="code-pane" data-pane="docker" role="tabpanel">
+              <pre class="code-body"><code>docker run -d --name voxforge -p 8080:8080 \
+  -v voxforge-data:/app/data \
+  -v voxforge-models:/app/models \
+  ghcr.io/amg555/voxforge:latest</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="vf-label vf-label-amber">Direct Downloads · v0.13.2</div>
+          <h2>Standalone binaries with embedded studio UI.</h2>
+          <p>
+            Every release includes SHA-256 integrity checksums. Pick the native desktop installer,
+            portable CLI daemon, or 1-line terminal script.
+          </p>
+        </div>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <div>
+              <div class="vf-label">Windows 10 / 11</div>
+              <h3>Desktop Installer &amp; Portable</h3>
+            </div>
+            <p>Setup wizard installs native <code>voxforge-desktop.exe</code>, CLI daemon, and Start Menu shortcuts.</p>
+            <div class="dl-actions">
+              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/VoxForge_Setup_x64.exe" rel="noopener">Download Setup (.exe)</a>
+              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/VoxForge-Windows-x64.zip" rel="noopener">Portable Bundle (.zip)</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="vf-label">macOS Universal</div>
+              <h3>Apple Silicon &amp; Intel</h3>
+            </div>
+            <p>Universal tarball bundling native desktop app and <code>voxforge</code> CLI binary.</p>
+            <div class="dl-actions">
+              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-macos-universal.tar.gz" rel="noopener">Download Universal (.tar.gz)</a>
+              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/checksums.txt" rel="noopener">SHA-256 Checksums</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="vf-label">Linux x86_64</div>
+              <h3>Desktop &amp; Headless Daemon</h3>
+            </div>
+            <p>Single archive containing native desktop executable and server binary for Linux workstations.</p>
+            <div class="dl-actions">
+              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-linux-x86_64.tar.gz" rel="noopener">Download Linux (.tar.gz)</a>
+              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">All Release Assets</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="vf-label vf-label-amber">FAQ</div>
+          <h2>Straight answers before you install.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1">
+              <span>Is VoxForge completely free and open source?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-1" hidden>
+              Yes. VoxForge is dual-licensed under Apache-2.0 and MIT. Run the desktop app, CLI daemon,
+              OpenAI-compatible REST API, and MCP server locally with no subscriptions, accounts, or character limits.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2">
+              <span>Does it phone home or upload voice recordings?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-2" hidden>
+              No telemetry and no voice recordings leave your machine. Piper, Kokoro, Qwen3-TTS, and Whisper run
+              entirely locally. Only the optional Edge-TTS engine streams requested text to Microsoft's cloud relay;
+              choose a local engine for air-gapped work. The auto-updater checks GitHub Releases unless
+              <code>VOXFORGE_DISABLE_UPDATE_CHECK=1</code> is set.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3">
+              <span>Do I need a dedicated GPU?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-3" hidden>
+              No. The Rust core and standalone Piper C++ runtime start with zero Python and run fast on CPU
+              with AVX2/AVX-512. NVIDIA CUDA and Apple MPS are detected automatically when you install optional
+              PyTorch sidecar models like Qwen3-TTS, Chatterbox-Turbo, or F5-TTS.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4">
+              <span>Can I use VoxForge with Claude Desktop, Cursor, or Antigravity?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-a" id="faq-4" hidden>
+              Yes. VoxForge ships with a built-in Model Context Protocol (MCP) server over <code>stdio</code> and
+              Streamable HTTP (<code>POST /mcp</code>) exposing 19 speech tools, 4 resource streams, and 2 prompts.
+              Use the 1-click MCP Bridge export in the Studio navbar or run <code>npx -y github:AMG555/VoxForge mcp</code>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Own your speech pipeline.</h2>
+            <p>Install VoxForge in one command or grab the standalone desktop binary from GitHub Releases.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="vf-btn vf-btn-primary" href="#downloads">Download v0.13.2</a>
+            <a class="vf-btn" href="https://github.com/AMG555/VoxForge" rel="noopener">Star on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="/">
+            <img src="/assets/logo.svg" alt="" width="22" height="22">
+            <span>VoxForge</span>
+          </a>
+          <p style="margin: 10px 0 0; font-size: 13px; color: var(--vf-text-muted); max-width: 340px;">
+            Open-source, local-first neural speech workstation and native desktop app built in Rust.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#workflows">Workflows</a>
+          <a href="#engines">Engines</a>
+          <a href="#api">API &amp; MCP</a>
+          <a href="#downloads">Downloads</a>
+          <a href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+          <a href="https://github.com/AMG555/VoxForge/releases" rel="noopener">Releases</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Apache-2.0 OR MIT License · Local-first, zero telemetry</span>
+        <span>v0.13.2 · Rust + Tauri v2 + React 19</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

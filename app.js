@@ -72,4 +72,58 @@
     );
     targets.forEach((el) => io.observe(el));
   }
+
+  // Auto-sync version badge and download URLs from GitHub Releases API
+  const CACHE_KEY = "vf_latest_release_v1";
+  const CACHE_TTL_MS = 15 * 60 * 1000;
+
+  function applyRelease(release) {
+    if (!release || !release.tag_name) return;
+    const tag = release.tag_name.startsWith("v") ? release.tag_name : "v" + release.tag_name;
+    document.querySelectorAll("[data-vf-version]").forEach((el) => {
+      el.textContent = tag;
+    });
+    if (Array.isArray(release.assets) && release.assets.length) {
+      document.querySelectorAll("[data-vf-asset]").forEach((link) => {
+        const needle = (link.getAttribute("data-vf-asset") || "").toLowerCase();
+        const match = release.assets.find((a) => (a.name || "").toLowerCase().includes(needle));
+        if (match && match.browser_download_url) {
+          link.setAttribute("href", match.browser_download_url);
+        }
+      });
+    }
+  }
+
+  async function syncLatestRelease() {
+    try {
+      const cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Date.now() - parsed.ts < CACHE_TTL_MS) {
+          applyRelease(parsed.data);
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn("Release cache read failed:", err);
+    }
+
+    try {
+      const res = await fetch("https://api.github.com/repos/AMG555/VoxForge/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) throw new Error("GitHub API HTTP " + res.status);
+      const data = await res.json();
+      applyRelease(data);
+      try {
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+      } catch (err) {
+        console.warn("Release cache write failed:", err);
+      }
+    } catch (err) {
+      console.warn("Live release sync failed, keeping fallback URLs:", err);
+    }
+  }
+
+  syncLatestRelease();
 })();

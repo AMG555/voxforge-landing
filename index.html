@@ -137,7 +137,7 @@
       <a class="brand" href="/" aria-label="VoxForge Home">
         <img src="/assets/logo.svg" alt="" width="24" height="24">
         <span>VoxForge</span>
-        <span class="brand-tag">v0.13.2</span>
+        <span class="brand-tag" data-vf-version>v0.13.2</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#workflows">Workflows</a>
@@ -161,7 +161,7 @@
           <div class="hero-eyebrow">
             <span class="vf-status">
               <span class="vf-status-dot" aria-hidden="true"></span>
-              Public Beta v0.13.2
+              Public Beta <span data-vf-version>v0.13.2</span>
             </span>
             <span class="vf-label">Rust + Tauri v2 · Apache-2.0 / MIT</span>
           </div>
@@ -505,7 +505,7 @@ response.stream_to_file("speech.wav")</code></pre>
     <section id="downloads" class="section">
       <div class="container">
         <div class="section-head">
-          <div class="vf-label vf-label-amber">Direct Downloads · v0.13.2</div>
+          <div class="vf-label vf-label-amber">Direct Downloads · <span data-vf-version>v0.13.2</span></div>
           <h2>Standalone binaries with embedded studio UI.</h2>
           <p>
             Every release includes SHA-256 integrity checksums. Pick the native desktop installer,
@@ -521,8 +521,8 @@ response.stream_to_file("speech.wav")</code></pre>
             </div>
             <p>Setup wizard installs native <code>voxforge-desktop.exe</code>, CLI daemon, and Start Menu shortcuts.</p>
             <div class="dl-actions">
-              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/VoxForge_Setup_x64.exe" rel="noopener">Download Setup (.exe)</a>
-              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/VoxForge-Windows-x64.zip" rel="noopener">Portable Bundle (.zip)</a>
+              <a class="vf-btn vf-btn-primary vf-btn-sm" data-vf-asset="setup_x64.exe" href="https://github.com/AMG555/VoxForge/releases/latest/download/VoxForge_Setup_x64.exe" rel="noopener">Download Setup (.exe)</a>
+              <a class="vf-btn vf-btn-sm" data-vf-asset="windows-x64.zip" href="https://github.com/AMG555/VoxForge/releases/latest/download/VoxForge-Windows-x64.zip" rel="noopener">Portable Bundle (.zip)</a>
             </div>
           </div>
 
@@ -533,8 +533,8 @@ response.stream_to_file("speech.wav")</code></pre>
             </div>
             <p>Universal tarball bundling native desktop app and <code>voxforge</code> CLI binary.</p>
             <div class="dl-actions">
-              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-macos-universal.tar.gz" rel="noopener">Download Universal (.tar.gz)</a>
-              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/checksums.txt" rel="noopener">SHA-256 Checksums</a>
+              <a class="vf-btn vf-btn-primary vf-btn-sm" data-vf-asset="macos-universal.tar.gz" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-macos-universal.tar.gz" rel="noopener">Download Universal (.tar.gz)</a>
+              <a class="vf-btn vf-btn-sm" data-vf-asset="checksums.txt" href="https://github.com/AMG555/VoxForge/releases/latest/download/checksums.txt" rel="noopener">SHA-256 Checksums</a>
             </div>
           </div>
 
@@ -545,7 +545,7 @@ response.stream_to_file("speech.wav")</code></pre>
             </div>
             <p>Single archive containing native desktop executable and server binary for Linux workstations.</p>
             <div class="dl-actions">
-              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-linux-x86_64.tar.gz" rel="noopener">Download Linux (.tar.gz)</a>
+              <a class="vf-btn vf-btn-primary vf-btn-sm" data-vf-asset="linux-x86_64.tar.gz" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-linux-x86_64.tar.gz" rel="noopener">Download Linux (.tar.gz)</a>
               <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">All Release Assets</a>
             </div>
           </div>
@@ -622,7 +622,7 @@ response.stream_to_file("speech.wav")</code></pre>
             <p>Install VoxForge in one command or grab the standalone desktop binary from GitHub Releases.</p>
           </div>
           <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-            <a class="vf-btn vf-btn-primary" href="#downloads">Download v0.13.2</a>
+            <a class="vf-btn vf-btn-primary" href="#downloads">Download <span data-vf-version>v0.13.2</span></a>
             <a class="vf-btn" href="https://github.com/AMG555/VoxForge" rel="noopener">Star on GitHub</a>
           </div>
         </div>
@@ -653,7 +653,7 @@ response.stream_to_file("speech.wav")</code></pre>
       </div>
       <div class="footer-bottom">
         <span>Apache-2.0 OR MIT License · Local-first, zero telemetry</span>
-        <span>v0.13.2 · Rust + Tauri v2 + React 19</span>
+        <span><span data-vf-version>v0.13.2</span> · Rust + Tauri v2 + React 19</span>
       </div>
     </div>
   </footer>

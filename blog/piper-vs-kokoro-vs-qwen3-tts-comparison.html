@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piper vs Kokoro-82M vs Qwen3-TTS: Local TTS Comparison (2026) — VoxForge</title>
+  <meta name="description" content="Compare Piper ONNX, Kokoro-82M, and Qwen3-TTS for speed, voice cloning, hardware requirements, and audio quality when running local text-to-speech in VoxForge.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.run.place/blog/piper-vs-kokoro-vs-qwen3-tts-comparison.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Piper vs Kokoro-82M vs Qwen3-TTS: Local TTS Comparison",
+        "description": "Technical comparison of Piper ONNX, Kokoro-82M, and Qwen3-TTS for CPU speed, cloning quality, and hardware fit.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.run.place/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.run.place/blog/piper-vs-kokoro-vs-qwen3-tts-comparison.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.run.place/" },
+          { "@type": "ListItem", "position": 2, "name": "Piper vs Kokoro vs Qwen3-TTS", "item": "https://voxforge.run.place/blog/piper-vs-kokoro-vs-qwen3-tts-comparison.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span></a>
+      <div class="header-actions"><a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a></div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">Model Comparison</div>
+    <h1>Piper vs Kokoro-82M vs Qwen3-TTS: Which Local TTS Wins?</h1>
+    <div class="article-meta"><span>Published 2026-12-21</span><span>5 min read</span><span>Piper · Kokoro · Qwen3-TTS</span></div>
+    <article class="article-body">
+      <p>Choosing a local text-to-speech engine depends on whether you optimize for instant CPU latency, natural narration, or zero-shot voice cloning. With VoxForge, you do not have to lock into one engine—all three run behind the same <code>/v1/audio/speech</code> API.</p>
+      <h2>Piper C++ / ONNX — fastest CPU startup</h2>
+      <p>Native Piper C++ launches with zero Python and runs fast on AVX2/AVX-512 CPUs. Best for real-time assistants, low-power laptops, and air-gapped narration where instant startup matters most.</p>
+      <h2>Kokoro-82M — compact naturalness</h2>
+      <p>Kokoro-82M delivers expressive, human-like prosody from a remarkably small footprint, running comfortably on both CPU and modest GPUs without heavy memory overhead.</p>
+      <h2>Qwen3-TTS — zero-shot voice cloning</h2>
+      <p>When you need to clone a custom speaker from 3 seconds of reference audio (English or Mandarin reference paths), Qwen3-TTS powers VoxForge's cloning pipeline alongside 80Hz Butterworth filtering and peak normalization (-0.5 dBFS).</p>
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Run all three inside one desktop app</h3>
+        <p style="margin-bottom:16px;">Install VoxForge v0.13.2 with hardware fit filters and SHA-256 verified model downloads.</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Explore VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Audiobook Generator with Local Neural TTS — VoxForge</title>
+  <meta name="description" content="Create long-form audiobooks offline with crash-safe resume.json checkpoints, EBU R128 loudness mastering, and visual DAG pipelines in VoxForge.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.run.place/blog/local-audiobook-generator-tts-offline.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Offline Audiobook Generator with Local Neural TTS",
+        "description": "How to render chaptered audiobooks locally with crash-safe checkpoints and broadcast EBU R128 mastering.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.run.place/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.run.place/blog/local-audiobook-generator-tts-offline.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.run.place/" },
+          { "@type": "ListItem", "position": 2, "name": "Offline Audiobook Generator", "item": "https://voxforge.run.place/blog/local-audiobook-generator-tts-offline.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span></a>
+      <div class="header-actions"><a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a></div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">Audiobooks</div>
+    <h1>Offline Audiobook Generator with Local Neural TTS</h1>
+    <div class="article-meta"><span>Published 2026-12-21</span><span>4 min read</span><span>DAG Pipelines · EBU R128</span></div>
+    <article class="article-body">
+      <p>Rendering a 10-hour book on a cloud TTS API can cost hundreds of dollars in character fees. Generating it locally in <strong>VoxForge</strong> costs zero per character and keeps unpublished manuscripts strictly on your machine.</p>
+      <h2>Crash-safe rendering with <code>resume.json</code></h2>
+      <p>VoxForge's visual DAG pipeline studio executes synthesis graphs topologically (Kahn's algorithm) and writes <code>resume.json</code> checkpoints so long audiobook renders resume cleanly without re-synthesizing finished chapters.</p>
+      <h2>Broadcast mastering built in</h2>
+      <p>Every chapter passes through two-pass EBU R128 loudness normalization (-16 LUFS voice target), a 5ms look-ahead brickwall limiter, slow phrase leveling, and room-tone gap filling.</p>
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Generate audiobooks with zero character fees</h3>
+        <p style="margin-bottom:16px;">Download VoxForge for Windows, macOS Universal, or Linux.</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Go to VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

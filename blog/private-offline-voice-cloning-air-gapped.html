@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private &amp; Air-Gapped Voice Cloning Without Cloud Uploads — VoxForge</title>
+  <meta name="description" content="Run private, zero-telemetry voice cloning and neural TTS in air-gapped environments using local Piper, Kokoro, Qwen3-TTS, and Whisper engines inside VoxForge.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.run.place/blog/private-offline-voice-cloning-air-gapped.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Private and Air-Gapped Voice Cloning Without Cloud Uploads",
+        "description": "How to keep voice recordings, scripts, and telemetry completely off external servers with VoxForge.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.run.place/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.run.place/blog/private-offline-voice-cloning-air-gapped.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.run.place/" },
+          { "@type": "ListItem", "position": 2, "name": "Private Air-Gapped Voice Cloning", "item": "https://voxforge.run.place/blog/private-offline-voice-cloning-air-gapped.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span></a>
+      <div class="header-actions"><a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a></div>
+    </div>
+  </header>
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">Privacy &amp; Security</div>
+    <h1>Private &amp; Air-Gapped Voice Cloning Without Cloud Uploads</h1>
+    <div class="article-meta"><span>Published 2026-12-21</span><span>4 min read</span><span>Air-Gapped · Zero Telemetry</span></div>
+    <article class="article-body">
+      <p>Enterprise studios, medical/legal teams, and defense contractors cannot send unreleased scripts or speaker biometric audio to SaaS voice APIs. <strong>VoxForge</strong> is designed local-first with full transparency on which engine touches the network.</p>
+      <h2>Strict air-gapped configuration</h2>
+      <ul>
+        <li>Select local-only engines: <strong>Piper C++</strong>, <strong>Kokoro-82M</strong>, <strong>Qwen3-TTS</strong>, or <strong>Whisper ASR</strong>.</li>
+        <li>Avoid optional Edge-TTS when offline (it is a Microsoft cloud relay).</li>
+        <li>Disable startup release checks with <code>VOXFORGE_DISABLE_UPDATE_CHECK=1</code>.</li>
+      </ul>
+      <h2>Spread-spectrum watermarking &amp; verification</h2>
+      <p>Every local studio build supports SHA-256 checksum verification for binaries/models and optional <code>0x5658</code> spread-spectrum acoustic watermarking for provenance tracking.</p>
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Keep voice data on your hardware</h3>
+        <p style="margin-bottom:16px;">Open-source Rust + Tauri v2 desktop app (Apache-2.0 OR MIT).</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Back to VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

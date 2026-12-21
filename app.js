@@ -53,4 +53,23 @@
       if (icon) icon.textContent = expanded ? "+" : "−";
     });
   });
+
+  // Subtle scroll-reveal animation (honors prefers-reduced-motion)
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = document.querySelectorAll(".workflow-card, .dl-card, .frame, .spec-strip, .cta-panel");
+  if (!reduceMotion && "IntersectionObserver" in window && targets.length) {
+    targets.forEach((el) => el.classList.add("vf-reveal"));
+    const io = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+    targets.forEach((el) => io.observe(el));
+  }
 })();

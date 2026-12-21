@@ -947,6 +947,38 @@ td.engine-name {
   border-radius: var(--vf-radius-lg);
 }
 
+/* Motion: quiet Forge Instrument scroll-reveal & status pulse */
+@keyframes vf-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.vf-status-dot {
+  animation: vf-pulse 2.6s ease-in-out infinite;
+}
+
+.vf-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 260ms var(--vf-ease), transform 260ms var(--vf-ease);
+}
+
+.vf-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dl-card,
+.frame {
+  transition: border-color var(--vf-dur-fast) var(--vf-ease),
+    background-color var(--vf-dur-fast) var(--vf-ease);
+}
+
+.dl-card:hover,
+.frame:hover {
+  border-color: var(--vf-line-strong);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .spec-strip {

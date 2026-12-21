@@ -2,7 +2,7 @@
 
 > Open-source, local-first neural text-to-speech (TTS) and zero-shot voice cloning workstation built as a 15-crate Rust workspace and native Tauri v2 desktop app.
 
-- Website: https://voxforge.run.place/
+- Website: https://www.voxforge.run.place/
 - Source: https://github.com/AMG555/VoxForge
 - Releases: https://github.com/AMG555/VoxForge/releases/latest
 - License: Apache-2.0 OR MIT

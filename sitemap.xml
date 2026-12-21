@@ -1,127 +1,127 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://voxforge.run.place/</loc>
+    <loc>https://www.voxforge.run.place/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/best-local-open-source-elevenlabs-alternatives.html</loc>
+    <loc>https://www.voxforge.run.place/blog/best-local-open-source-elevenlabs-alternatives.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/zero-shot-voice-cloning-locally-rust-qwen3-tts.html</loc>
+    <loc>https://www.voxforge.run.place/blog/zero-shot-voice-cloning-locally-rust-qwen3-tts.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/openai-compatible-local-tts-server-guide.html</loc>
+    <loc>https://www.voxforge.run.place/blog/openai-compatible-local-tts-server-guide.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/mcp-voice-server-claude-cursor-antigravity.html</loc>
+    <loc>https://www.voxforge.run.place/blog/mcp-voice-server-claude-cursor-antigravity.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/rust-text-to-speech-engine-tauri-desktop.html</loc>
+    <loc>https://www.voxforge.run.place/blog/rust-text-to-speech-engine-tauri-desktop.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/piper-vs-kokoro-vs-qwen3-tts-comparison.html</loc>
+    <loc>https://www.voxforge.run.place/blog/piper-vs-kokoro-vs-qwen3-tts-comparison.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/local-audiobook-generator-tts-offline.html</loc>
+    <loc>https://www.voxforge.run.place/blog/local-audiobook-generator-tts-offline.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/private-offline-voice-cloning-air-gapped.html</loc>
+    <loc>https://www.voxforge.run.place/blog/private-offline-voice-cloning-air-gapped.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/self-hosted-tts-api-n8n-automation.html</loc>
+    <loc>https://www.voxforge.run.place/blog/self-hosted-tts-api-n8n-automation.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/multilingual-tts-130-locales-native-scripts.html</loc>
+    <loc>https://www.voxforge.run.place/blog/multilingual-tts-130-locales-native-scripts.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/free-open-source-video-dubbing-local-ai.html</loc>
+    <loc>https://www.voxforge.run.place/blog/free-open-source-video-dubbing-local-ai.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/whisper-offline-transcription-dictation-desktop.html</loc>
+    <loc>https://www.voxforge.run.place/blog/whisper-offline-transcription-dictation-desktop.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/ebu-r128-broadcast-dsp-mastering-ai-voices.html</loc>
+    <loc>https://www.voxforge.run.place/blog/ebu-r128-broadcast-dsp-mastering-ai-voices.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/voice-blending-slerp-biometric-verification.html</loc>
+    <loc>https://www.voxforge.run.place/blog/voice-blending-slerp-biometric-verification.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/chatterbox-turbo-f5-tts-local-desktop-app.html</loc>
+    <loc>https://www.voxforge.run.place/blog/chatterbox-turbo-f5-tts-local-desktop-app.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/visual-dag-speech-pipeline-builder.html</loc>
+    <loc>https://www.voxforge.run.place/blog/visual-dag-speech-pipeline-builder.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/local-ai-podcast-generator-multi-speaker.html</loc>
+    <loc>https://www.voxforge.run.place/blog/local-ai-podcast-generator-multi-speaker.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/speech-to-speech-voice-conversion-local.html</loc>
+    <loc>https://www.voxforge.run.place/blog/speech-to-speech-voice-conversion-local.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/cross-platform-local-tts-desktop-no-python.html</loc>
+    <loc>https://www.voxforge.run.place/blog/cross-platform-local-tts-desktop-no-python.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://voxforge.run.place/blog/acoustic-watermarking-ai-generated-speech.html</loc>
+    <loc>https://www.voxforge.run.place/blog/acoustic-watermarking-ai-generated-speech.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

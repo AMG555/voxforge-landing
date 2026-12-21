@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://voxforge.dev/sitemap.xml
+Sitemap: https://voxforge.run.place/sitemap.xml

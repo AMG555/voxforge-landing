@@ -1,0 +1,24 @@
+# VoxForge
+
+> Open-source, local-first neural text-to-speech (TTS) and zero-shot voice cloning workstation built as a 15-crate Rust workspace and native Tauri v2 desktop app.
+
+- Website: https://voxforge.run.place/
+- Source: https://github.com/AMG555/VoxForge
+- Releases: https://github.com/AMG555/VoxForge/releases/latest
+- License: Apache-2.0 OR MIT
+- Version: 0.13.2
+
+## Key Capabilities
+- Zero-Python core startup with native Piper C++ / ONNX on CPU (AVX2/AVX-512)
+- Zero-shot voice cloning from 3-second reference audio via Qwen3-TTS
+- Multi-engine speech synthesis: Piper ONNX, Qwen3-TTS, Kokoro-82M, Chatterbox-Turbo, F5-TTS, OmniVoice, CosyVoice 3, Whisper ASR, and optional Edge-TTS
+- Drop-in OpenAI-compatible REST API (`POST /v1/audio/speech`) powered by Axum 0.8
+- Built-in 19-tool Model Context Protocol (MCP) server over `stdio` and Streamable HTTP (`POST /mcp`)
+- Visual DAG pipeline builder with crash-safe audiobook checkpoints (`resume.json`)
+- Two-pass EBU R128 broadcast DSP mastering (-16 LUFS target) and spread-spectrum acoustic watermarking (`0x5658`)
+- 23 native script auto-detection and 130+ BCP-47 locales
+
+## Quick Start
+- Instant run: `npx github:AMG555/VoxForge`
+- Docker: `docker run -p 8080:8080 -v voxforge-data:/app/data ghcr.io/amg555/voxforge:latest`
+- Cargo: `cargo run --bin voxforge`

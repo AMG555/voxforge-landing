@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a Local Rust TTS Engine &amp; Tauri v2 Desktop App — VoxForge</title>
+  <meta name="description" content="How VoxForge delivers zero-Python neural text-to-speech in a 15-crate Rust workspace using Axum 0.8, ONNX/Piper C++, and a native Tauri v2 desktop app.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://voxforge.dev/blog/rust-text-to-speech-engine-tauri-desktop.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Building a Local Rust TTS Engine and Tauri v2 Desktop App",
+        "description": "Architecture breakdown of VoxForge's 15-crate Rust workspace, Axum 0.8 speech daemon, and native Tauri v2 studio.",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": { "@type": "Organization", "name": "VoxForge" },
+        "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://voxforge.dev/assets/logo.png" } },
+        "mainEntityOfPage": "https://voxforge.dev/blog/rust-text-to-speech-engine-tauri-desktop.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "VoxForge", "item": "https://voxforge.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Rust TTS Engine & Tauri v2 Architecture", "item": "https://voxforge.dev/blog/rust-text-to-speech-engine-tauri-desktop.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="24" height="24">
+        <span>VoxForge</span>
+      </a>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-wrap">
+    <div class="vf-label vf-label-amber">Rust Architecture</div>
+    <h1>Building a Local Rust TTS Engine &amp; Tauri v2 Desktop App</h1>
+    <div class="article-meta">
+      <span>Published 2026-12-21</span>
+      <span>5 min read</span>
+      <span>Rust · Tauri v2 · Axum 0.8</span>
+    </div>
+
+    <article class="article-body">
+      <p>
+        Most open-source voice cloning tools ship as fragile Python virtual environments with gigabytes of wheel conflicts.
+        <strong>VoxForge</strong> takes the opposite approach: a modular 15-crate Rust workspace that compiles into a
+        single standalone binary and a native Tauri v2 desktop application.
+      </p>
+
+      <h2>Why Rust for local speech synthesis</h2>
+      <ul>
+        <li><strong>Zero-Python core startup:</strong> Native Piper C++ / ONNX runtime launches immediately on CPU with AVX2/AVX-512.</li>
+        <li><strong>Axum 0.8 API daemon:</strong> High-throughput, low-overhead HTTP/WebSocket server exposing OpenAI-compatible <code>/v1/audio/speech</code> and <code>POST /mcp</code>.</li>
+        <li><strong>Deterministic DSP:</strong> Real-time two-pass EBU R128 loudness normalization, 5ms look-ahead brickwall limiting, and spread-spectrum watermarking in <code>voxforge-audio</code>.</li>
+        <li><strong>Crash-safe DAG execution:</strong> Topological pipeline runner with <code>resume.json</code> checkpoints for long-form audiobooks.</li>
+      </ul>
+
+      <h2>Run from source with Cargo</h2>
+      <pre><code>git clone https://github.com/AMG555/VoxForge.git
+cd VoxForge
+cargo run --bin voxforge</code></pre>
+
+      <div class="article-cta">
+        <h3 style="margin-top:0;">Ship local TTS without Python hell</h3>
+        <p style="margin-bottom:16px;">Explore the open-source Rust + Tauri v2 studio (Apache-2.0 OR MIT).</p>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/">Explore VoxForge</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

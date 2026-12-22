@@ -506,7 +506,7 @@ response.stream_to_file("speech.wav")</code></pre>
     <section id="downloads" class="section">
       <div class="container">
         <div class="section-head">
-          <div class="vf-label vf-label-amber">Direct Downloads · <span data-vf-version>v0.13.2</span></div>
+          <div class="vf-label vf-label-amber">Direct Downloads · <span data-vf-version>v0.13.4</span></div>
           <h2>Standalone binaries with embedded studio UI.</h2>
           <p>
             Every release includes SHA-256 integrity checksums. Pick the native desktop installer,
@@ -548,6 +548,42 @@ response.stream_to_file("speech.wav")</code></pre>
             <div class="dl-actions">
               <a class="vf-btn vf-btn-primary vf-btn-sm" data-vf-asset="linux-x86_64.tar.gz" href="https://github.com/AMG555/VoxForge/releases/latest/download/voxforge-linux-x86_64.tar.gz" rel="noopener">Download Linux (.tar.gz)</a>
               <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/releases/latest" rel="noopener">All Release Assets</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="vf-label">Docker</div>
+              <h3>Container &amp; Compose</h3>
+            </div>
+            <p>Pull the prebuilt release image (backend + embedded UI) or run with persistent volumes.</p>
+            <div class="dl-actions">
+              <a class="vf-btn vf-btn-primary vf-btn-sm" href="/docs/quickstart.html#install">Docker Command</a>
+              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/pkgs/container/voxforge" rel="noopener">GHCR Package</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="vf-label">CLI Scripts</div>
+              <h3>1-Line System Install</h3>
+            </div>
+            <p>Install standalone binary into PATH via PowerShell (Windows) or shell script (macOS / Linux).</p>
+            <div class="dl-actions">
+              <a class="vf-btn vf-btn-primary vf-btn-sm" href="https://github.com/AMG555/VoxForge/blob/main/scripts/install.ps1" rel="noopener">PowerShell (Win)</a>
+              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge/blob/main/scripts/install.sh" rel="noopener">Shell (Unix)</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="vf-label">Instant / Source</div>
+              <h3>npx &amp; Cargo Build</h3>
+            </div>
+            <p>Zero-install launch via <code>npx github:AMG555/VoxForge</code> or build directly from the 15-crate Rust workspace.</p>
+            <div class="dl-actions">
+              <a class="vf-btn vf-btn-primary vf-btn-sm" href="/docs/quickstart.html">Quickstart Guide</a>
+              <a class="vf-btn vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">Source Repo</a>
             </div>
           </div>
         </div>

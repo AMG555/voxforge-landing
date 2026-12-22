@@ -6,13 +6,13 @@
   gap: 0;
   max-width: 1440px;
   margin: 0 auto;
-  min-height: calc(100vh - 64px);
+  min-height: calc(100vh - 60px);
 }
 
 .docs-sidebar {
   position: sticky;
-  top: 64px;
-  height: calc(100vh - 64px);
+  top: 60px;
+  height: calc(100vh - 60px);
   overflow-y: auto;
   padding: 20px 16px 40px;
   border-right: 1px solid var(--vf-line);
@@ -311,8 +311,8 @@
 
 .docs-toc {
   position: sticky;
-  top: 64px;
-  height: calc(100vh - 64px);
+  top: 60px;
+  height: calc(100vh - 60px);
   overflow-y: auto;
   padding: 36px 16px;
   border-left: 1px solid var(--vf-line);

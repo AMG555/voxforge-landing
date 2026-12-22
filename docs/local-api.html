@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local API &amp; Streaming — VoxForge Docs</title>
+  <meta name="description" content="Connect OpenAI Python/Node SDKs, HTTP chunked streaming, and WebSocket PCM synthesis to VoxForge.">
+  <link rel="canonical" href="https://www.voxforge.run.place/docs/local-api.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.13.4</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <input id="docs-search" class="docs-search" type="search" placeholder="Filter docs...">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Start Here</div>
+        <a class="docs-nav-link" href="/docs/">Overview</a>
+        <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
+        <a class="docs-nav-link active" href="/docs/local-api.html">Local API &amp; Streaming</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Guides</div>
+        <a class="docs-nav-link" href="/docs/guides.html">All Studio Guides</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">API Reference</div>
+        <a class="docs-nav-link" href="/docs/api-reference.html">Full Endpoint Matrix</a>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb"><a href="/docs/">Docs</a> / <span>Local API</span></div>
+      <h1>Local API &amp; Streaming</h1>
+      <p class="docs-lead">VoxForge exposes an OpenAI-compatible audio API at <code>http://localhost:8080/v1</code> with REST, HTTP chunked PCM streaming, and full-duplex WebSocket streaming.</p>
+
+      <h2 id="openai-sdk">Drop-In OpenAI SDK</h2>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>Python</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:8080/v1", api_key="local")
+response = client.audio.speech.create(
+    model="edge-tts",
+    voice="en-US-AriaNeural",
+    input="Hello from VoxForge via the OpenAI Python SDK.",
+)
+response.stream_to_file("output.wav")</code></pre>
+      </div>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>TypeScript / Node.js</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>import OpenAI from "openai";
+import fs from "node:fs";
+
+const client = new OpenAI({ baseURL: "http://localhost:8080/v1", apiKey: "local" });
+const audio = await client.audio.speech.create({
+  model: "edge-tts",
+  voice: "en-US-AriaNeural",
+  input: "Hello from VoxForge via Node.js.",
+});
+fs.writeFileSync("output.wav", Buffer.from(await audio.arrayBuffer()));</code></pre>
+      </div>
+
+      <h2 id="streaming">HTTP Chunked PCM Streaming</h2>
+      <p>Cuts time-to-first-byte (TTFB) below 50ms by streaming raw 16-bit little-endian PCM slices.</p>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>POST /v1/audio/speech/stream</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>curl -N http://localhost:8080/v1/audio/speech/stream \
+  -H "Content-Type: application/json" \
+  -d '{"model":"edge-tts","voice":"en-US-AriaNeural","input":"Streaming raw PCM chunks."}' \
+  --output stream.pcm</code></pre>
+      </div>
+
+      <h2 id="websocket">WebSocket Full-Duplex Streaming</h2>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>ws://localhost:8080/v1/audio/speech/ws</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>const ws = new WebSocket("ws://localhost:8080/v1/audio/speech/ws");
+ws.onopen = () => ws.send(JSON.stringify({
+  model: "edge-tts",
+  voice: "en-US-AriaNeural",
+  input: "Streaming low-latency audio via WebSocket.",
+  speed: 1.0,
+}));
+ws.onmessage = (e) => {
+  if (typeof e.data === "string") {
+    const msg = JSON.parse(e.data);
+    if (msg.event === "done") ws.close();
+  }
+};</code></pre>
+      </div>
+
+      <h2 id="auth">Authentication (Opt-In)</h2>
+      <div class="docs-callout">
+        <strong>Loopback Default:</strong> Auth is disabled when no key is set (loopback-only). Before binding to <code>0.0.0.0</code>, always start with <code>--api-key</code> or <code>VOXFORGE_API_KEY</code>. Tokens are verified with constant-time equality via <code>Authorization: Bearer &lt;key&gt;</code> or <code>x-api-key</code>. Query-string secrets are rejected.
+      </div>
+
+      <div class="docs-pager">
+        <a href="/docs/quickstart.html"><small>← Previous</small>Quickstart</a>
+        <a href="/docs/mcp.html" style="text-align:right;"><small>Next →</small>MCP Server</a>
+      </div>
+    </main>
+
+    <aside class="docs-toc">
+      <div class="docs-toc-title">On this page</div>
+      <a href="#openai-sdk">OpenAI SDK</a>
+      <a href="#streaming">HTTP Streaming</a>
+      <a href="#websocket">WebSocket</a>
+      <a href="#auth">Authentication</a>
+    </aside>
+  </div>
+  <script src="/docs/docs.js" defer></script>
+</body>
+</html>

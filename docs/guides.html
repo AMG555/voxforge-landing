@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Guides — VoxForge Docs</title>
+  <meta name="description" content="Step-by-step guides for zero-shot voice cloning, voice design, blending, multi-speaker dubbing, audiobooks, models, and choosing a TTS engine.">
+  <link rel="canonical" href="https://www.voxforge.run.place/docs/guides.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.13.4</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <input id="docs-search" class="docs-search" type="search" placeholder="Filter docs...">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Start Here</div>
+        <a class="docs-nav-link" href="/docs/">Overview</a>
+        <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
+        <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Guides</div>
+        <a class="docs-nav-link active" href="#voice-cloning">Voice Cloning</a>
+        <a class="docs-nav-link" href="#voice-design">Voice Design &amp; Blending</a>
+        <a class="docs-nav-link" href="#dubbing">Dubbing &amp; Conversion</a>
+        <a class="docs-nav-link" href="#audiobooks">Audiobooks &amp; Checkpoints</a>
+        <a class="docs-nav-link" href="#models-settings">Models &amp; Runtime Setup</a>
+        <a class="docs-nav-link" href="#engines">Choosing an Engine</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">API Reference</div>
+        <a class="docs-nav-link" href="/docs/api-reference.html">Full Endpoint Matrix</a>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb"><a href="/docs/">Docs</a> / <span>Guides</span></div>
+      <h1>Studio Guides</h1>
+      <p class="docs-lead">End-to-end operator workflows for every major feature inside VoxForge Desktop and the local API.</p>
+
+      <h2 id="voice-cloning">Voice Cloning (Zero-Shot)</h2>
+      <p>Extract a 512-D speaker embedding from 3s–30s of clean reference audio (WAV, MP3, OGG, FLAC, or M4A).</p>
+      <figure class="docs-figure">
+        <div class="docs-figure-bar"><span>Voice Lab — Studio Console</span><span>/assets/screenshots/voice-lab.png</span></div>
+        <img src="/assets/screenshots/voice-lab.png" alt="VoxForge Voice Lab showing voice roster, language auto-detection, and synthesis console" loading="lazy">
+        <figcaption>Voice Lab console with searchable voice roster, automatic script/language detection across 130+ BCP-47 locales, and single-action synthesis.</figcaption>
+      </figure>
+      <ol>
+        <li>Check signal quality via <code>POST /v1/audio/check</code> or <code>POST /v1/voices/assess</code>.</li>
+        <li>Clone with <code>POST /v1/voices/clone</code> (or MCP tool <code>clone_voice</code>). Supply an optional <code>reference_transcript</code> for higher alignment (auto-transcribed via sidecar when omitted).</li>
+        <li>Refine with additional samples via <code>POST /v1/voices/profiles/{id}/refine</code> (weighted centroid update).</li>
+        <li>Export a portable <code>.voxpersona</code> bundle via <code>GET /v1/voices/profiles/{id}/export</code> and import on any machine with <code>POST /v1/voices/import</code>.</li>
+      </ol>
+      <figure class="docs-figure">
+        <div class="docs-figure-bar"><span>Qwen3-TTS Cloned Synthesis</span><span>/assets/screenshots/qwen-cloning.png</span></div>
+        <img src="/assets/screenshots/qwen-cloning.png" alt="VoxForge Qwen3-TTS cloned voice synthesis completed" loading="lazy">
+        <figcaption>Completed Qwen3-TTS cloned synthesis run with cross-lingual routing and broadcast DSP mastering applied.</figcaption>
+      </figure>
+      <div class="docs-callout docs-callout-neutral">
+        <strong>DSP Chain (Rust Core):</strong> Prosody/modulation transfer → <code>VocalTractResonator</code> 4-band formant morph → <code>HarmonicWarmth</code> → micro-tremor → de-esser → phrase leveler → <code>BrickwallLimiter</code> → mastering → room-tone fill → <code>NaturalBreath</code> → EBU R128 LUFS normalization.
+      </div>
+
+      <h2 id="voice-design">Voice Design &amp; Blending</h2>
+      <ul>
+        <li><strong>Design:</strong> <code>POST /v1/voices/design</code> creates a synthetic voice persona from descriptive attributes.</li>
+        <li><strong>Blend:</strong> <code>POST /v1/voices/profiles/blend</code> interpolates two or more profiles using spherical linear interpolation (SLERP).</li>
+        <li><strong>Verify:</strong> <code>POST /v1/voices/verify</code> checks biometric speaker similarity across 5 acoustic dimensions.</li>
+        <li><strong>Compose:</strong> <code>POST /v1/voices/{id}/compose</code> synthesizes expressive in-character delivery.</li>
+      </ul>
+
+      <h2 id="dubbing">Dubbing &amp; Speech-to-Speech</h2>
+      <ul>
+        <li><strong>Multi-speaker script dubbing:</strong> <code>POST /v1/audio/dub</code> assigns a voice or profile to each speaker line and outputs mastered audio.</li>
+        <li><strong>Speech-to-speech conversion:</strong> <code>POST /v1/audio/speech-to-speech</code> (alias <code>/v1/audio/voice-conversion</code>) converts a recording into a target voice while preserving timing and delivery.</li>
+        <li><strong>Text refinement:</strong> <code>POST /v1/audio/refine</code> strips verbal fillers and artifacts before synthesis.</li>
+      </ul>
+
+      <h2 id="audiobooks">Audiobooks &amp; Long-Form</h2>
+      <ul>
+        <li>Parse raw manuscripts into chapters with <code>POST /v1/jobs/parse-manuscript</code> (MCP: <code>parse_manuscript</code>).</li>
+        <li>Checkpoint progress with <code>POST /v1/jobs/checkpoint</code> and list saved checkpoints with <code>GET /v1/jobs/checkpoints</code>.</li>
+        <li>Resume interrupted jobs cleanly via <code>POST /v1/jobs/{id}/resume</code>.</li>
+      </ul>
+
+      <h2 id="models-settings">Models &amp; Runtime Setup</h2>
+      <figure class="docs-figure">
+        <div class="docs-figure-bar"><span>Model Catalog &amp; Verified Weights</span><span>/assets/screenshots/catalog.png</span></div>
+        <img src="/assets/screenshots/catalog.png" alt="VoxForge Model Catalog showing local runtimes, hardware fit filters, and Verified badges" loading="lazy">
+        <figcaption>Model Catalog displaying local runtime availability, hardware-fit filters, and SHA-256 digest-backed Verified badges.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Model catalog:</strong> <code>GET /v1/catalog/models</code>, install via <code>POST /v1/catalog/models/{id}/install</code>, or run <code>POST /v1/catalog/max-setup/install</code>.</li>
+        <li><strong>Host diagnostics:</strong> <code>GET /v1/system/runtimes</code> and <code>GET /v1/system/setup-status</code>.</li>
+        <li><strong>Verified self-updates:</strong> <code>GET /v1/system/update</code> and <code>POST /v1/system/update/apply</code> (SHA-256 verified atomic binary replacement).</li>
+      </ul>
+      <figure class="docs-figure">
+        <div class="docs-figure-bar"><span>Hardware Inspector</span><span>/assets/screenshots/hardware-inspector.png</span></div>
+        <img src="/assets/screenshots/hardware-inspector.png" alt="VoxForge Hardware Inspector showing CPU, GPU, and runtime readiness" loading="lazy">
+        <figcaption>Hardware Inspector panel surfacing CPU instruction sets (AVX2/AVX-512), GPU acceleration (CUDA/MPS), and runtime readiness.</figcaption>
+      </figure>
+
+      <h2 id="engines">Choosing an Engine</h2>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Engine ID</th><th>Mode</th><th>Cloning</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td><code>edge-tts</code></td><td>Cloud Relay</td><td>No</td><td>130+ BCP-47 locales, instant setup</td></tr>
+            <tr><td><code>piper</code></td><td>Local ONNX / C++</td><td>No</td><td>Fastest offline CPU synthesis, zero Python</td></tr>
+            <tr><td><code>kokoro-82m</code></td><td>Local Neural</td><td>No</td><td>High-quality local English/multilingual</td></tr>
+            <tr><td><code>qwen3-tts</code></td><td>Local Hybrid / Sidecar</td><td><strong>Yes</strong></td><td>Zero-shot cloning, 23-script cross-lingual routing</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="docs-pager">
+        <a href="/docs/local-api.html"><small>← Previous</small>Local API</a>
+        <a href="/docs/mcp.html" style="text-align:right;"><small>Next →</small>MCP Server</a>
+      </div>
+    </main>
+
+    <aside class="docs-toc">
+      <div class="docs-toc-title">On this page</div>
+      <a href="#voice-cloning">Voice Cloning</a>
+      <a href="#voice-design">Voice Design</a>
+      <a href="#dubbing">Dubbing &amp; Conversion</a>
+      <a href="#audiobooks">Audiobooks</a>
+      <a href="#models-settings">Models &amp; Setup</a>
+      <a href="#engines">Choosing an Engine</a>
+    </aside>
+  </div>
+  <script src="/docs/docs.js" defer></script>
+</body>
+</html>

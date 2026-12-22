@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoxForge Documentation — Guides, Local API &amp; MCP Reference</title>
+  <meta name="description" content="Enterprise documentation for VoxForge: quickstart, OpenAI-compatible local API, zero-shot voice cloning guides, dubbing, audiobooks, 19-tool MCP server, and full REST API reference.">
+  <link rel="canonical" href="https://www.voxforge.run.place/docs/">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="VoxForge Home">
+        <img src="/assets/logo.svg" alt="" width="24" height="24">
+        <span>VoxForge</span>
+        <span class="brand-tag" data-vf-version>v0.13.4</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workflows">Workflows</a>
+        <a href="/#engines">Engines</a>
+        <a href="/docs/">Docs</a>
+        <a href="/docs/api-reference.html">API</a>
+        <a href="/docs/mcp.html">MCP</a>
+        <a href="/#downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation Navigation">
+      <input id="docs-search" class="docs-search" type="search" placeholder="Filter docs..." aria-label="Filter documentation">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Start Here</div>
+        <a class="docs-nav-link active" href="/docs/">Overview</a>
+        <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
+        <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Guides</div>
+        <a class="docs-nav-link" href="/docs/guides.html#voice-cloning">Voice Cloning</a>
+        <a class="docs-nav-link" href="/docs/guides.html#voice-design">Voice Design &amp; Blending</a>
+        <a class="docs-nav-link" href="/docs/guides.html#dubbing">Dubbing &amp; Conversion</a>
+        <a class="docs-nav-link" href="/docs/guides.html#audiobooks">Audiobooks &amp; Checkpoints</a>
+        <a class="docs-nav-link" href="/docs/guides.html#models-settings">Models &amp; Runtime Setup</a>
+        <a class="docs-nav-link" href="/docs/guides.html#engines">Choosing an Engine</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">API Reference</div>
+        <a class="docs-nav-link" href="/docs/api-reference.html#audio">Audio &amp; ASR</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#voices">Voices &amp; Cloning</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#dubbing">Dubbing &amp; Pipelines</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#jobs">Long-Form Jobs</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#catalog">Catalog &amp; Benchmarks</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#pronunciation">Pronunciation</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#watermark">Watermarking</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#system">System &amp; Updates</a>
+        <a class="docs-nav-link" href="/docs/api-reference.html#workers">Distributed Workers</a>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb"><span>Docs</span> / <span>Overview</span></div>
+      <h1>VoxForge Documentation</h1>
+      <p class="docs-lead">
+        Complete developer documentation and operator guides for <strong>VoxForge</strong> — a standalone Rust + Tauri v2 desktop app and local-first neural TTS, zero-shot voice cloning, transcription, dubbing, and MCP server platform.
+      </p>
+
+      <div class="docs-callout">
+        <strong>Interactive OpenAPI Explorer:</strong> When VoxForge is running locally, visit <code>http://localhost:8080/docs</code> (Scalar UI) or fetch the OpenAPI 3.1 schema at <code>http://localhost:8080/openapi.json</code>.
+      </div>
+
+      <h2 id="start">Start Here</h2>
+      <div class="docs-grid">
+        <a class="docs-card" href="/docs/quickstart.html">
+          <div class="docs-card-title">Quickstart</div>
+          <div class="docs-card-desc">Install with npx, Docker, or native binary. Verify health and synthesize your first WAV in under 2 minutes.</div>
+          <div class="docs-card-meta">npx voxforge serve --open</div>
+        </a>
+        <a class="docs-card" href="/docs/local-api.html">
+          <div class="docs-card-title">Local API &amp; Streaming</div>
+          <div class="docs-card-desc">Drop-in OpenAI SDK compatibility for Python and Node.js, HTTP chunked PCM streaming, and WebSocket audio.</div>
+          <div class="docs-card-meta">http://localhost:8080/v1</div>
+        </a>
+        <a class="docs-card" href="/docs/mcp.html">
+          <div class="docs-card-title">MCP Server</div>
+          <div class="docs-card-desc">Connect Cursor, Claude Desktop, Codex, and Antigravity to 19 speech tools, 4 resources, and 2 prompts.</div>
+          <div class="docs-card-meta">stdio &amp; POST /mcp</div>
+        </a>
+        <a class="docs-card" href="/docs/api-reference.html">
+          <div class="docs-card-title">REST API Reference</div>
+          <div class="docs-card-desc">Complete endpoint matrix covering synthesis, ASR, cloning, dubbing, jobs, catalog, watermarking, and workers.</div>
+          <div class="docs-card-meta">OpenAPI 3.1</div>
+        </a>
+      </div>
+
+      <h2 id="guides">Studio Guides</h2>
+      <div class="docs-grid">
+        <a class="docs-card" href="/docs/guides.html#voice-cloning">
+          <div class="docs-card-title">Zero-Shot Voice Cloning</div>
+          <div class="docs-card-desc">Clone from 3s+ audio, refine speaker centroids, and export portable <code>.voxpersona</code> bundles.</div>
+          <div class="docs-card-meta">Qwen3-TTS + DSP Chain</div>
+        </a>
+        <a class="docs-card" href="/docs/guides.html#voice-design">
+          <div class="docs-card-title">Voice Design &amp; Blending</div>
+          <div class="docs-card-desc">Design synthetic personas, blend multiple profiles with SLERP, and compose in-character speech.</div>
+          <div class="docs-card-meta">/v1/voices/design</div>
+        </a>
+        <a class="docs-card" href="/docs/guides.html#dubbing">
+          <div class="docs-card-title">Dubbing &amp; Conversion</div>
+          <div class="docs-card-desc">Multi-speaker script dubbing, verbal filler cleanup, and neural speech-to-speech conversion.</div>
+          <div class="docs-card-meta">/v1/audio/dub</div>
+        </a>
+        <a class="docs-card" href="/docs/guides.html#audiobooks">
+          <div class="docs-card-title">Audiobooks &amp; Long-Form</div>
+          <div class="docs-card-desc">Parse manuscripts, save chapter checkpoints, and resume interrupted renders without losing work.</div>
+          <div class="docs-card-meta">/v1/jobs/checkpoints</div>
+        </a>
+      </div>
+
+      <h2 id="architecture">Architecture Highlights</h2>
+      <ul>
+        <li><strong>15-crate Rust workspace</strong> with zero-Python core startup and native Tauri v2 desktop app.</li>
+        <li><strong>Embedded React 19 SPA</strong> compiled directly into <code>voxforge-api</code> via <code>rust-embed</code>.</li>
+        <li><strong>Single <code>Arc&lt;McpServer&gt;</code> singleton</strong> shared across both <code>stdio</code> (<code>voxforge mcp</code>) and Streamable HTTP (<code>POST /mcp</code>).</li>
+        <li><strong>23-script cross-lingual routing</strong> covering 130+ BCP-47 locales with automatic script detection.</li>
+        <li><strong>Optional Python sidecar</strong> (<code>scripts/neural_sidecar.py</code>) for F5-TTS / CosyVoice2 / Kokoro / OmniVoice neural cloning.</li>
+      </ul>
+
+      <div class="docs-pager">
+        <a href="/"><small>← Back</small>Landing Page</a>
+        <a href="/docs/quickstart.html" style="text-align:right;"><small>Next →</small>Quickstart</a>
+      </div>
+    </main>
+
+    <aside class="docs-toc" aria-label="On this page">
+      <div class="docs-toc-title">On this page</div>
+      <a href="#start">Start Here</a>
+      <a href="#guides">Studio Guides</a>
+      <a href="#architecture">Architecture Highlights</a>
+    </aside>
+  </div>
+
+  <script src="/docs/docs.js" defer></script>
+</body>
+</html>

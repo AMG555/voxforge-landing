@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Server (19 Tools) — VoxForge Docs</title>
+  <meta name="description" content="Complete Model Context Protocol (MCP) reference for VoxForge: 19 tools, 4 resources, 2 prompts over stdio and Streamable HTTP.">
+  <link rel="canonical" href="https://www.voxforge.run.place/docs/mcp.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.13.4</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <input id="docs-search" class="docs-search" type="search" placeholder="Filter docs...">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Start Here</div>
+        <a class="docs-nav-link" href="/docs/">Overview</a>
+        <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
+        <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
+        <a class="docs-nav-link active" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Guides</div>
+        <a class="docs-nav-link" href="/docs/guides.html">All Studio Guides</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">API Reference</div>
+        <a class="docs-nav-link" href="/docs/api-reference.html">Full Endpoint Matrix</a>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb"><a href="/docs/">Docs</a> / <span>MCP Server</span></div>
+      <h1>MCP Server (19 Tools)</h1>
+      <p class="docs-lead">VoxForge builds a single shared <code>Arc&lt;McpServer&gt;</code> singleton at startup and serves JSON-RPC 2.0 over both <code>stdio</code> (<code>voxforge mcp</code>) and Streamable HTTP (<code>POST /mcp</code>).</p>
+
+      <h2 id="config">Client Configuration</h2>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>Cursor / Claude Desktop / Windsurf / Antigravity</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>{
+  "mcpServers": {
+    "voxforge": {
+      "command": "npx",
+      "args": ["-y", "github:AMG555/VoxForge", "mcp"]
+    }
+  }
+}</code></pre>
+      </div>
+
+      <h2 id="tools">19 Tools</h2>
+      <div class="docs-table-wrap">
+        <table class="docs-table">
+          <thead><tr><th>Tool</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td><code>synthesize_speech</code></td><td>Generate WAV speech via TTS engines or cloned profiles (<code>hex</code> or <code>file</code> output).</td></tr>
+            <tr><td><code>clone_voice</code></td><td>Create persistent cloned profile from reference audio path or base64.</td></tr>
+            <tr><td><code>refine_voice</code></td><td>Refine an existing cloned profile with additional audio samples.</td></tr>
+            <tr><td><code>export_voice_profile</code></td><td>Export portable <code>.voxpersona</code> bundle.</td></tr>
+            <tr><td><code>import_voice_profile</code></td><td>Import <code>.voxpersona</code> bundle into local profiles.</td></tr>
+            <tr><td><code>transcribe_audio</code></td><td>Transcribe speech to text or subtitles using Whisper ASR.</td></tr>
+            <tr><td><code>speech_to_speech</code></td><td>Convert source recording into a target voice.</td></tr>
+            <tr><td><code>execute_pipeline</code></td><td>Run a multi-stage processing pipeline.</td></tr>
+            <tr><td><code>manage_pronunciation</code></td><td>CRUD entries in the custom pronunciation dictionary.</td></tr>
+            <tr><td><code>refine_text</code></td><td>Strip verbal fillers and normalize script text.</td></tr>
+            <tr><td><code>embed_watermark</code></td><td>Embed provenance watermark into audio.</td></tr>
+            <tr><td><code>verify_watermark</code></td><td>Verify provenance watermark presence.</td></tr>
+            <tr><td><code>list_voices</code></td><td>List available voices and cloned profiles.</td></tr>
+            <tr><td><code>list_models</code></td><td>List active and catalog models.</td></tr>
+            <tr><td><code>install_model</code></td><td>Install model weights from the catalog.</td></tr>
+            <tr><td><code>benchmark_engine</code></td><td>Run latency/RTF engine benchmarks.</td></tr>
+            <tr><td><code>get_cluster_status</code></td><td>Inspect distributed cluster workers.</td></tr>
+            <tr><td><code>check_audio</code></td><td>Run audio signal quality diagnostics.</td></tr>
+            <tr><td><code>parse_manuscript</code></td><td>Parse long-form manuscript into chapters.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="resources">4 Resources &amp; 2 Prompts</h2>
+      <ul>
+        <li><strong>Resources:</strong> <code>voxforge://voices</code>, <code>voxforge://models</code>, <code>voxforge://hardware</code>, <code>voxforge://cluster</code></li>
+        <li><strong>Prompts:</strong> <code>speech_production</code>, <code>audio_transcription_and_dubbing</code></li>
+      </ul>
+
+      <div class="docs-pager">
+        <a href="/docs/guides.html"><small>← Previous</small>Studio Guides</a>
+        <a href="/docs/api-reference.html" style="text-align:right;"><small>Next →</small>REST API Reference</a>
+      </div>
+    </main>
+
+    <aside class="docs-toc">
+      <div class="docs-toc-title">On this page</div>
+      <a href="#config">Client Config</a>
+      <a href="#tools">19 Tools</a>
+      <a href="#resources">Resources &amp; Prompts</a>
+    </aside>
+  </div>
+  <script src="/docs/docs.js" defer></script>
+</body>
+</html>

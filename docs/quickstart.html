@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quickstart — VoxForge Docs</title>
+  <meta name="description" content="Install VoxForge, verify health, synthesize your first WAV, and connect an MCP AI agent in under 2 minutes.">
+  <link rel="canonical" href="https://www.voxforge.run.place/docs/quickstart.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.13.4</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <input id="docs-search" class="docs-search" type="search" placeholder="Filter docs...">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Start Here</div>
+        <a class="docs-nav-link" href="/docs/">Overview</a>
+        <a class="docs-nav-link active" href="/docs/quickstart.html">Quickstart</a>
+        <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Guides</div>
+        <a class="docs-nav-link" href="/docs/guides.html#voice-cloning">Voice Cloning</a>
+        <a class="docs-nav-link" href="/docs/guides.html#voice-design">Voice Design &amp; Blending</a>
+        <a class="docs-nav-link" href="/docs/guides.html#dubbing">Dubbing &amp; Conversion</a>
+        <a class="docs-nav-link" href="/docs/guides.html#audiobooks">Audiobooks &amp; Checkpoints</a>
+        <a class="docs-nav-link" href="/docs/guides.html#models-settings">Models &amp; Runtime Setup</a>
+        <a class="docs-nav-link" href="/docs/guides.html#engines">Choosing an Engine</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">API Reference</div>
+        <a class="docs-nav-link" href="/docs/api-reference.html">Full Endpoint Matrix</a>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb"><a href="/docs/">Docs</a> / <span>Quickstart</span></div>
+      <h1>Quickstart</h1>
+      <p class="docs-lead">Run VoxForge locally, verify server health, generate your first WAV file, and attach an AI coding agent in under 2 minutes.</p>
+
+      <h2 id="install">1. Install &amp; Launch</h2>
+      <p>Choose the fastest path for your environment:</p>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>npx (zero install)</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>npx github:AMG555/VoxForge</code></pre>
+      </div>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>Docker (prebuilt image)</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>docker run -p 8080:8080 -v voxforge-data:/app/data ghcr.io/amg555/voxforge:latest</code></pre>
+      </div>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>From source (Cargo)</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>git clone https://github.com/AMG555/VoxForge.git
+cd VoxForge
+cargo run --bin voxforge</code></pre>
+      </div>
+
+      <h2 id="health">2. Verify Server Health</h2>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>cURL</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>curl http://localhost:8080/health</code></pre>
+      </div>
+      <p>Open the Studio UI at <code>http://localhost:8080</code> or the live OpenAPI explorer at <code>http://localhost:8080/docs</code>.</p>
+
+      <h2 id="synth">3. Generate Your First Speech File</h2>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>POST /v1/audio/speech</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>curl http://localhost:8080/v1/audio/speech \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "edge-tts",
+    "voice": "en-US-AriaNeural",
+    "input": "VoxForge is running locally with studio-grade audio.",
+    "response_format": "wav",
+    "loudness_lufs": -14.0
+  }' \
+  --output hello.wav</code></pre>
+      </div>
+
+      <h2 id="mcp">4. Connect an AI Agent (MCP)</h2>
+      <div class="docs-code-wrap">
+        <div class="docs-code-bar"><span>mcp_config.json</span><button class="docs-copy-btn" data-docs-copy>Copy</button></div>
+        <pre><code>{
+  "mcpServers": {
+    "voxforge": {
+      "command": "npx",
+      "args": ["-y", "github:AMG555/VoxForge", "mcp"]
+    }
+  }
+}</code></pre>
+      </div>
+
+      <div class="docs-pager">
+        <a href="/docs/"><small>← Previous</small>Overview</a>
+        <a href="/docs/local-api.html" style="text-align:right;"><small>Next →</small>Local API &amp; Streaming</a>
+      </div>
+    </main>
+
+    <aside class="docs-toc">
+      <div class="docs-toc-title">On this page</div>
+      <a href="#install">1. Install &amp; Launch</a>
+      <a href="#health">2. Verify Health</a>
+      <a href="#synth">3. First Speech File</a>
+      <a href="#mcp">4. Connect MCP</a>
+    </aside>
+  </div>
+  <script src="/docs/docs.js" defer></script>
+</body>
+</html>

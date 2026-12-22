@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REST API Reference — VoxForge Docs</title>
+  <meta name="description" content="Complete REST &amp; WebSocket API reference for VoxForge covering audio, voices, cloning, dubbing, jobs, catalog, pronunciation, watermarking, system, and workers.">
+  <link rel="canonical" href="https://www.voxforge.run.place/docs/api-reference.html">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs/docs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.13.4</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
+      </nav>
+      <div class="header-actions">
+        <a class="vf-btn vf-btn-quiet vf-btn-sm" href="https://github.com/AMG555/VoxForge" rel="noopener">GitHub</a>
+        <a class="vf-btn vf-btn-primary vf-btn-sm" href="/#downloads">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="docs-sidebar">
+      <input id="docs-search" class="docs-search" type="search" placeholder="Filter endpoints...">
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">Start Here</div>
+        <a class="docs-nav-link" href="/docs/">Overview</a>
+        <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
+        <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+      </div>
+      <div class="docs-nav-group">
+        <div class="docs-nav-label">API Reference</div>
+        <a class="docs-nav-link active" href="#audio">Audio &amp; ASR</a>
+        <a class="docs-nav-link" href="#voices">Voices &amp; Cloning</a>
+        <a class="docs-nav-link" href="#dubbing">Dubbing &amp; Pipelines</a>
+        <a class="docs-nav-link" href="#jobs">Long-Form Jobs</a>
+        <a class="docs-nav-link" href="#catalog">Catalog &amp; Benchmarks</a>
+        <a class="docs-nav-link" href="#pronunciation">Pronunciation</a>
+        <a class="docs-nav-link" href="#watermark">Watermarking</a>
+        <a class="docs-nav-link" href="#system">System &amp; Updates</a>
+        <a class="docs-nav-link" href="#workers">Distributed Workers</a>
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-breadcrumb"><a href="/docs/">Docs</a> / <span>API Reference</span></div>
+      <h1>REST &amp; WebSocket API Reference</h1>
+      <p class="docs-lead">Complete route matrix derived from <code>crates/voxforge-api/src/routes/mod.rs</code>. Live Scalar UI at <code>GET /docs</code>; OpenAPI 3.1 JSON at <code>GET /openapi.json</code>.</p>
+
+      <h2 id="audio">Audio &amp; ASR</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/speech</code></td><td>OpenAI-compatible TTS synthesis (<code>wav</code>, <code>mp3</code>, <code>opus</code>, <code>aac</code>, <code>flac</code>, <code>pcm</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/speech/stream</code></td><td>HTTP chunked 16-bit PCM streaming.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/audio/speech/ws</code></td><td>Full-duplex WebSocket PCM streaming.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/transcriptions</code></td><td>Whisper ASR transcription.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/asr/engines</code></td><td>List available ASR engines.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/check</code></td><td>Audio signal quality diagnostics.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/speech-to-speech</code></td><td>Neural voice conversion (alias: <code>/v1/audio/voice-conversion</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/telephony/twilio/stream</code></td><td>Twilio Media Streams WebSocket gateway.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="voices">Voices, Cloning &amp; Identities</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices</code></td><td>List all available voices.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/design</code></td><td>Design a synthetic voice persona.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/import</code></td><td>Import a <code>.voxpersona</code> bundle.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices/{id}/export</code></td><td>Export a voice persona bundle.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/{id}/compose</code></td><td>Synthesize in-character speech.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices/profiles</code></td><td>List cloned voice profiles.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/clone</code></td><td>Zero-shot voice cloning.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/{id}/refine</code></td><td>Refine a cloned profile.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/compare</code></td><td>Compare two profiles.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/blend</code></td><td>Blend multiple profiles.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voice-identities</code></td><td>List portable voice identities (<code>POST</code> register, <code>DELETE /{id}</code>).</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="dubbing">Dubbing, Refinement &amp; Pipelines</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/dub</code></td><td>Multi-speaker script dubbing.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/refine</code></td><td>Strip verbal fillers &amp; refine text.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/pipeline/execute</code></td><td>Execute multi-stage audio pipeline.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/qa/ab-test</code></td><td>Run A/B synthesis quality comparison.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="jobs">Long-Form Jobs &amp; Checkpoints</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/jobs/checkpoints</code></td><td>List saved checkpoints.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/checkpoint</code></td><td>Create a checkpoint.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/parse-manuscript</code></td><td>Parse manuscript into chapters.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/{id}/resume</code></td><td>Resume job from checkpoint.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="catalog">Catalog, Benchmarks &amp; Voice CI</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/models</code></td><td>List active models.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/catalog/models</code></td><td>List catalog models &amp; install states.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/catalog/models/{id}/install</code></td><td>Install catalog model weights.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/catalog/max-setup/install</code></td><td>Install recommended max setup.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/benchmark/results</code></td><td>List engine benchmark results (<code>POST /run</code> triggers run).</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voice-ci/compare</code></td><td>Run Voice CI regression check.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="pronunciation">Pronunciation Dictionary</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/pronunciation/dictionary</code></td><td>List entries (<code>POST</code> upserts, <code>DELETE /{term}</code> removes).</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/pronunciation/dictionary/import</code></td><td>Import lexicon file.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/pronunciation/dictionary/export</code></td><td>Export lexicon file.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/pronunciation/apply</code></td><td>Preview pronunciation normalization.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="watermark">Audio Watermarking</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/watermark</code></td><td>Embed provenance watermark.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/verify-watermark</code></td><td>Verify provenance watermark.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="system">System, Runtimes &amp; Updates</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/health</code> / <code>/health/ready</code></td><td>Public liveness &amp; readiness probes.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/metrics</code></td><td>Public Prometheus metrics.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/update</code></td><td>Check for updates (<code>POST /apply</code>, <code>POST /restart</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/runtimes</code></td><td>Host runtime diagnostics.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/system/sidecar/start</code></td><td>Start optional neural sidecar.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/setup-status</code></td><td>First-run wizard status &amp; provisioning routes.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2 id="workers">Distributed Workers</h2>
+      <div class="docs-table-wrap"><table class="docs-table">
+        <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/workers</code></td><td>List registered workers.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/workers/register</code></td><td>Register a worker node.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/workers/{id}/heartbeat</code></td><td>Submit worker heartbeat.</td></tr>
+          <tr><td><span class="docs-method docs-method-del">DEL</span></td><td><code>/v1/workers/{id}</code></td><td>Unregister worker node.</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="docs-pager">
+        <a href="/docs/mcp.html"><small>← Previous</small>MCP Server</a>
+        <a href="/"><small>Home →</small>Landing Page</a>
+      </div>
+    </main>
+
+    <aside class="docs-toc">
+      <div class="docs-toc-title">On this page</div>
+      <a href="#audio">Audio &amp; ASR</a>
+      <a href="#voices">Voices &amp; Cloning</a>
+      <a href="#dubbing">Dubbing &amp; Pipelines</a>
+      <a href="#jobs">Long-Form Jobs</a>
+      <a href="#catalog">Catalog &amp; Benchmarks</a>
+      <a href="#pronunciation">Pronunciation</a>
+      <a href="#watermark">Watermarking</a>
+      <a href="#system">System &amp; Updates</a>
+      <a href="#workers">Distributed Workers</a>
+    </aside>
+  </div>
+  <script src="/docs/docs.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+name: Sync latest VoxForge release
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout landing repo
+        uses: actions/checkout@v4
+
+      - name: Fetch latest VoxForge release and update static fallbacks
+        shell: bash
+        run: |
+          set -euo pipefail
+          TAG="$(curl -fsSL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/AMG555/VoxForge/releases/latest" \
+            | jq -r '.tag_name // empty')"
+          if [[ -z "$TAG" ]]; then
+            echo "Could not resolve latest tag; exiting."
+            exit 0
+          fi
+          VER="${TAG#v}"
+          echo "Latest release: $TAG (version $VER)"
+
+          python3 - "$VER" <<'PY'
+          import pathlib, re, sys
+
+          ver = sys.argv[1]
+          files = [pathlib.Path("index.html"), *sorted(pathlib.Path("docs").glob("*.html"))]
+          changed = 0
+          for p in files:
+              if not p.exists():
+                  continue
+              orig = p.read_text(encoding="utf-8")
+              updated = re.sub(r'(data-vf-version>)v?\d+\.\d+\.\d+(<)', rf'\g<1>v{ver}\g<2>', orig)
+              updated = re.sub(r'("softwareVersion":\s*")\d+\.\d+\.\d+(")', rf'\g<1>{ver}\g<2>', updated)
+              if updated != orig:
+                  p.write_text(updated, encoding="utf-8")
+                  changed += 1
+                  print(f"Updated {p}")
+          print(f"Total files updated: {changed}")
+          PY
+
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html docs/*.html
+          git commit -m "chore: auto-sync static release version fallback"
+          git push origin HEAD:main

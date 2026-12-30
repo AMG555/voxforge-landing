@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Studio Guides — VoxForge Docs</title>
-  <meta name="description" content="Step-by-step guides for zero-shot voice cloning, voice design, blending, multi-speaker dubbing, audiobooks, models, and choosing a TTS engine.">
+  <meta name="description" content="Step-by-step guides for Essentials and Studio modes, zero-shot voice cloning, emotion tags, auto-watermarking, dubbing, Story Timeline voice-over, audiobooks, sidecar setup, and choosing a TTS engine.">
   <link rel="canonical" href="https://www.voxforge.run.place/docs/guides.html">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,11 +39,14 @@
       </div>
       <div class="docs-nav-group">
         <div class="docs-nav-label">Guides</div>
+        <a class="docs-nav-link" href="#essentials-studio">Essentials &amp; Studio Mode</a>
         <a class="docs-nav-link active" href="#voice-cloning">Voice Cloning</a>
+        <a class="docs-nav-link" href="#emotion-tags">Emotion &amp; Watermarking</a>
         <a class="docs-nav-link" href="#voice-design">Voice Design &amp; Blending</a>
         <a class="docs-nav-link" href="#dubbing">Dubbing &amp; Conversion</a>
+        <a class="docs-nav-link" href="#story-timeline">Story Timeline &amp; Voice-Over</a>
         <a class="docs-nav-link" href="#audiobooks">Audiobooks &amp; Checkpoints</a>
-        <a class="docs-nav-link" href="#models-settings">Models &amp; Runtime Setup</a>
+        <a class="docs-nav-link" href="#models-settings">Setup, Sidecar &amp; Security</a>
         <a class="docs-nav-link" href="#engines">Choosing an Engine</a>
       </div>
       <div class="docs-nav-group">
@@ -57,27 +60,49 @@
       <h1>Studio Guides</h1>
       <p class="docs-lead">End-to-end operator workflows for every major feature inside VoxForge Desktop and the local API.</p>
 
+      <h2 id="essentials-studio">Essentials vs Studio Mode</h2>
+      <p>New desktop users land in <strong>Essentials</strong> mode — a calm, plain-English interface built for fast day-to-day narration without exposing Python paths, ports, or rack parameters. Toggle <strong>Studio</strong> in the top bar anytime to unlock full diagnostics, QA, and mastering controls.</p>
+      <figure class="docs-figure">
+        <div class="docs-figure-bar"><span>Essentials Mode — Plain-English Voice Lab</span><span>/assets/screenshots/essentials-mode.png</span></div>
+        <img src="/assets/screenshots/essentials-mode.png" alt="VoxForge Essentials mode showing simplified Voice Lab and controls" loading="lazy">
+        <figcaption>Essentials mode hides advanced chrome (API Docs, Connect Apps, technical status codes, and engine badges) while keeping full synthesis quality.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Voice Lab:</strong> plain status labels (<code>Cloning not started</code> / <code>Preparing cloning…</code> / <code>Ready</code>), widened quality pills (<code>Fast</code> / <code>Balanced</code> / <code>High quality</code>), language and installed-model filters, and favorite voices.</li>
+        <li><strong>Create a voice:</strong> streamlined 1-screen modal for recording or uploading a clean clip without URL/multi-clip/DSP jargon.</li>
+        <li><strong>Model Catalog:</strong> 3 clear cards (<code>Online voices</code>, <code>Private offline voices</code>, <code>Voice cloning</code>) with a one-click link to browse the full Studio catalog.</li>
+        <li><strong>Voice-Over &amp; Audiobooks:</strong> simplified controls for video preview, music volume &amp; ducking, captions import, MP4 export, and clean empty states.</li>
+      </ul>
+
       <h2 id="voice-cloning">Voice Cloning (Zero-Shot)</h2>
-      <p>Extract a 512-D speaker embedding from 3s–30s of clean reference audio (WAV, MP3, OGG, FLAC, or M4A).</p>
+      <p>Clone voices locally from 3s–30s of clean reference audio (WAV, MP3, OGG, FLAC, or M4A). Neural cloning runs inside the optional Python sidecar (OmniVoice, F5-TTS, CosyVoice2, Chatterbox, or Qwen3-TTS). For profiling, verification, and opt-in Tone Match, the Rust core also extracts a <strong>512-D handcrafted acoustic feature vector</strong> (F0, formants, HNR, shimmer, cepstra — not a learned neural embedding).</p>
       <figure class="docs-figure">
         <div class="docs-figure-bar"><span>Voice Lab — Studio Console</span><span>/assets/screenshots/voice-lab.png</span></div>
         <img src="/assets/screenshots/voice-lab.png" alt="VoxForge Voice Lab showing voice roster, language auto-detection, and synthesis console" loading="lazy">
-        <figcaption>Voice Lab console with searchable voice roster, automatic script/language detection across 130+ BCP-47 locales, and single-action synthesis.</figcaption>
+        <figcaption>Studio mode Voice Lab with searchable voice roster, language/installed-model filters, automatic 23-script detection across 130+ BCP-47 locales (and 600+ language selectors), and single-action synthesis.</figcaption>
       </figure>
       <ol>
-        <li>Check signal quality via <code>POST /v1/audio/check</code> or <code>POST /v1/voices/assess</code>.</li>
-        <li>Clone with <code>POST /v1/voices/clone</code> (or MCP tool <code>clone_voice</code>). Supply an optional <code>reference_transcript</code> for higher alignment (auto-transcribed via sidecar when omitted).</li>
-        <li>Refine with additional samples via <code>POST /v1/voices/profiles/{id}/refine</code> (weighted centroid update).</li>
+        <li>Assess signal quality (SNR, clipping, silence, clarity) via <code>POST /v1/voices/assess</code> or <code>POST /v1/audio/check</code>.</li>
+        <li>Clean rumble, trim silence, and peak-normalize non-destructively via <code>POST /v1/voices/clean</code>.</li>
+        <li>Clone with <code>POST /v1/voices/clone</code> (or MCP tool <code>clone_voice</code>). Supply an optional <code>reference_transcript</code> (auto-transcribed via Whisper sidecar when omitted).</li>
+        <li>Refine with extra clips via <code>POST /v1/voices/profiles/{id}/refine</code> (weighted centroid update).</li>
         <li>Export a portable <code>.voxpersona</code> bundle via <code>GET /v1/voices/profiles/{id}/export</code> and import on any machine with <code>POST /v1/voices/import</code>.</li>
       </ol>
-      <figure class="docs-figure">
-        <div class="docs-figure-bar"><span>Qwen3-TTS Cloned Synthesis</span><span>/assets/screenshots/qwen-cloning.png</span></div>
-        <img src="/assets/screenshots/qwen-cloning.png" alt="VoxForge Qwen3-TTS cloned voice synthesis completed" loading="lazy">
-        <figcaption>Completed Qwen3-TTS cloned synthesis run with cross-lingual routing and broadcast DSP mastering applied.</figcaption>
-      </figure>
-      <div class="docs-callout docs-callout-neutral">
-        <strong>DSP Chain (Rust Core):</strong> Prosody/modulation transfer → <code>VocalTractResonator</code> 4-band formant morph → <code>HarmonicWarmth</code> → micro-tremor → de-esser → phrase leveler → <code>BrickwallLimiter</code> → mastering → room-tone fill → <code>NaturalBreath</code> → EBU R128 LUFS normalization.
+      <div class="docs-callout">
+        <strong>Fail-Closed by Default:</strong> Without a ready cloning-capable sidecar, cloning requests return <code>503</code> instead of silently faking a clone. Pass <code>allow_tone_match: true</code> explicitly to opt into non-neural Tone Match (cloud Edge-TTS + DSP shaping). Enable Demucs vocal isolation during synthesis when a reference clip contains background music.
       </div>
+      <div class="docs-callout docs-callout-neutral">
+        <strong>Cross-Lingual Routing &amp; Rust DSP Chain:</strong> Non-Latin text triggers automatic 23-script detection before profile language fallback (Malayalam-prefixed text containing Latin words routes cleanly to <code>en-IN</code>). Outputs pass through prosody/modulation transfer → <code>VocalTractResonator</code> 4-band formant morph → <code>HarmonicWarmth</code> → micro-tremor → de-esser → phrase leveler → <code>BrickwallLimiter</code> → mastering → room-tone fill → <code>NaturalBreath</code> → EBU R128 LUFS normalization.
+      </div>
+
+      <h2 id="emotion-tags">Inline Emotion Tags &amp; Provenance Watermarking</h2>
+      <p>Click any tag in Voice Lab to insert it directly at the cursor between words or sentences. Select a phrase first, then click <code>[whisper]</code> to wrap a whispered span.</p>
+      <ul>
+        <li><strong>Native OmniVoice tags:</strong> <code>[laugh]</code> / <code>[laughter]</code>, <code>[sigh]</code>, <code>[breath]</code>, <code>[sniff]</code>, <code>[whisper]…[/whisper]</code>, and exact silence pauses like <code>[pause:350ms]</code> (or <code>[pause:1.2s]</code>).</li>
+        <li><strong>Additional tags:</strong> <code>[chuckle]</code>, <code>[gasp]</code>, <code>[cough]</code>, <code>[groan]</code>, and <code>[clear throat]</code> are dimmed when OmniVoice is active and apply on engines that support them.</li>
+        <li><strong>Delivery controls:</strong> OmniVoice honors style prompts such as gender, age group, pitch, <code>whisper</code>, and accent cues.</li>
+        <li><strong>Automatic provenance watermarking:</strong> non-streaming <code>POST /v1/audio/speech</code> outputs embed an imperceptible spread-spectrum watermark (<code>VX</code> / <code>0x5658</code>, ~-49 dBFS, header <code>x-voxforge-watermark: v1-vx</code>). Verify with <code>POST /v1/audio/verify-watermark</code> (or MCP <code>verify_watermark</code>). Opt out by setting <code>VOXFORGE_AUTO_WATERMARK=0</code>.</li>
+      </ul>
 
       <h2 id="voice-design">Voice Design &amp; Blending</h2>
       <ul>
@@ -87,30 +112,47 @@
         <li><strong>Compose:</strong> <code>POST /v1/voices/{id}/compose</code> synthesizes expressive in-character delivery.</li>
       </ul>
 
-      <h2 id="dubbing">Dubbing &amp; Speech-to-Speech</h2>
+      <h2 id="dubbing">Dubbing, Batch Render &amp; Speech-to-Speech</h2>
       <ul>
         <li><strong>Multi-speaker script dubbing:</strong> <code>POST /v1/audio/dub</code> assigns a voice or profile to each speaker line and outputs mastered audio.</li>
+        <li><strong>Streaming NDJSON dubbing:</strong> <code>POST /v1/audio/dub/stream</code> emits per-line progress events and cancels server work automatically when the client disconnects.</li>
+        <li><strong>Batch rendering:</strong> <code>POST /v1/audio/batch</code> turns multi-line scripts or CSV rows into a named WAV ZIP + SRT bundle.</li>
         <li><strong>Speech-to-speech conversion:</strong> <code>POST /v1/audio/speech-to-speech</code> (alias <code>/v1/audio/voice-conversion</code>) converts a recording into a target voice while preserving timing and delivery.</li>
         <li><strong>Text refinement:</strong> <code>POST /v1/audio/refine</code> strips verbal fillers and artifacts before synthesis.</li>
       </ul>
 
-      <h2 id="audiobooks">Story Timeline, Voice-Over &amp; Audiobooks</h2>
+      <h2 id="story-timeline">Story Timeline &amp; Voice-Over</h2>
+      <p>Arrange persistent multi-character scenes on a non-destructive timeline with cached audio renders — video and MP4 export stay completely optional while audio remains primary.</p>
+      <figure class="docs-figure">
+        <div class="docs-figure-bar"><span>Story Timeline — Multi-Track Voice-Over</span><span>/assets/screenshots/story-timeline.png</span></div>
+        <img src="/assets/screenshots/story-timeline.png" alt="VoxForge Story Timeline showing multi-track speakers, clips, and editing controls" loading="lazy">
+        <figcaption>Persistent multi-character timeline with clip trim/split/duplicate/undo, cached takes, and optional video voice-over strip.</figcaption>
+      </figure>
       <ul>
-        <li><strong>Essentials vs Studio Mode:</strong> new users land in calm <strong>Essentials</strong> mode (plain-English Voice Lab, 1-screen <em>Create a voice</em>, 3-card setup, simplified Voice-Over); toggle <strong>Studio</strong> anytime for full controls.</li>
-        <li><strong>Story Timeline Voice-Over:</strong> non-destructive trim/split/duplicate/undo, synced local <code>&lt;video&gt;</code> preview with filmstrip scrubbing, music-bed ducking SVG + loop, pitch-preserving WSOLA <code>Fit</code>, SRT/VTT import/export, BS.1770 LUFS (-14/-16/-23), VO/Bed stem WAVs, and optional FFmpeg softsub MP4 export (<code>POST /v1/video/mux</code>).</li>
-        <li>Parse raw manuscripts into chapters with <code>POST /v1/jobs/parse-manuscript</code> (MCP: <code>parse_manuscript</code>), checkpoint with <code>POST /v1/jobs/checkpoint</code> / <code>POST /v1/jobs/{id}/complete</code>, and resume via <code>POST /v1/jobs/{id}/resume</code>.</li>
+        <li><strong>Non-destructive clip editing:</strong> trim, split, duplicate, reorder, undo/redo, and preserve rendered clip audio across sessions.</li>
+        <li><strong>Synced video preview &amp; filmstrip:</strong> load a local video file directly in the browser with frame filmstrip scrubbing (no upload required).</li>
+        <li><strong>Music bed &amp; ducking:</strong> add background music with looping and automatic ducking under speech (visualized via live ducking envelope SVG).</li>
+        <li><strong>Timing fit &amp; captions:</strong> pitch-preserving WSOLA <code>Fit</code> aligns lines to target slots; import/export SRT &amp; VTT subtitles.</li>
+        <li><strong>Broadcast mastering &amp; stems:</strong> BS.1770 loudness targets (<code>-14</code> / <code>-16</code> / <code>-23</code> LUFS), separate VO/Bed stem WAV exports, and optional FFmpeg softsub MP4 mux via <code>POST /v1/video/mux</code> (512 MB streaming multipart cap).</li>
       </ul>
 
-      <h2 id="models-settings">Models &amp; Runtime Setup</h2>
+      <h2 id="audiobooks">Audiobooks &amp; Checkpoints</h2>
+      <ul>
+        <li>Parse raw manuscripts into chapters with <code>POST /v1/jobs/parse-manuscript</code> (MCP: <code>parse_manuscript</code>).</li>
+        <li>Save chapter progress via <code>POST /v1/jobs/checkpoint</code>, list checkpoints via <code>GET /v1/jobs/checkpoints</code>, mark browser-rendered chapters complete via <code>POST /v1/jobs/{id}/complete</code>, and resume interrupted runs via <code>POST /v1/jobs/{id}/resume</code>.</li>
+      </ul>
+
+      <h2 id="models-settings">First-Run Setup, Sidecar Lifecycle &amp; Security</h2>
       <figure class="docs-figure">
         <div class="docs-figure-bar"><span>Model Catalog &amp; Verified Weights</span><span>/assets/screenshots/catalog.png</span></div>
         <img src="/assets/screenshots/catalog.png" alt="VoxForge Model Catalog showing local runtimes, hardware fit filters, and Verified badges" loading="lazy">
         <figcaption>Model Catalog displaying local runtime availability, hardware-fit filters, and SHA-256 digest-backed Verified badges.</figcaption>
       </figure>
       <ul>
-        <li><strong>Model catalog:</strong> <code>GET /v1/catalog/models</code>, install via <code>POST /v1/catalog/models/{id}/install</code>, or run <code>POST /v1/catalog/max-setup/install</code>.</li>
-        <li><strong>Host diagnostics:</strong> <code>GET /v1/system/runtimes</code> and <code>GET /v1/system/setup-status</code>.</li>
-        <li><strong>Verified self-updates:</strong> <code>GET /v1/system/update</code> and <code>POST /v1/system/update/apply</code> (SHA-256 verified atomic binary replacement).</li>
+        <li><strong>Three-tier First-Run Setup:</strong> <strong>Quick Start (No Setup)</strong> for built-in zero-download voices, <strong>Offline Studio Voices</strong> (isolated Python 3.11 with Kokoro-82M, Piper ONNX &amp; Whisper), and <strong>Full Voice Cloning</strong> (adds OmniVoice 600+ language cloning &amp; Demucs vocal isolation; requires CC-BY-NC non-commercial weight confirmation).</li>
+        <li><strong>Model catalog API:</strong> <code>GET /v1/catalog/models</code>, install via <code>POST /v1/catalog/models/{id}/install</code>, preview/run hardware-matched installs via <code>GET /v1/catalog/max-setup</code> &amp; <code>POST /v1/catalog/max-setup/install</code>.</li>
+        <li><strong>Supervised sidecar lifecycle:</strong> starts lazily on demand, warms in the background via <code>POST /v1/system/sidecar/prewarm</code>, stops automatically after <code>VOXFORGE_SIDECAR_IDLE_TTL_SECS</code> (default <code>300</code>s; set <code>0</code> to disable or <code>VOXFORGE_SIDECAR_KEEP_WARM=1</code> to keep resident), checks <code>/health</code> <code>script_hash</code> to replace stale sidecars, and uses a Windows WinError 448 hardlink fallback resolver across Hugging Face loaders.</li>
+        <li><strong>Security defaults:</strong> loopback-only bind unless <code>VOXFORGE_HOST=0.0.0.0</code> + <code>VOXFORGE_API_KEY</code>, CSRF blocking on cross-origin mutations, SSRF guards on <code>POST /v1/voices/fetch-url</code>, constant-time API key checks (<code>Authorization: Bearer</code> or <code>x-api-key</code>; query-string secrets rejected), and SHA-256 verified self-updates (<code>GET /v1/system/update</code>, <code>POST /v1/system/update/apply</code>).</li>
       </ul>
       <figure class="docs-figure">
         <div class="docs-figure-bar"><span>Hardware Inspector</span><span>/assets/screenshots/hardware-inspector.png</span></div>
@@ -126,7 +168,8 @@
             <tr><td><code>edge-tts</code></td><td>Cloud Relay</td><td>No</td><td>130+ BCP-47 locales, instant setup</td></tr>
             <tr><td><code>piper</code></td><td>Local ONNX / C++</td><td>No</td><td>Fastest offline CPU synthesis, zero Python</td></tr>
             <tr><td><code>kokoro-82m</code></td><td>Local Neural</td><td>No</td><td>High-quality local English/multilingual</td></tr>
-            <tr><td><code>qwen3-tts</code> / <code>studio-engine</code></td><td>Local Hybrid / Sidecar</td><td><strong>Yes</strong></td><td>VoxForge Studio Engine router (OmniVoice, F5-TTS, Chatterbox, Qwen3-TTS, etc.); fails closed unless opted in</td></tr>
+            <tr><td><code>studio-engine</code> (alias <code>qwen3-tts</code>)</td><td>Local Hybrid / Sidecar</td><td><strong>Yes</strong></td><td>VoxForge Studio Engine router (OmniVoice, F5-TTS, CosyVoice2, Chatterbox, Qwen3-TTS); fails closed unless <code>allow_tone_match: true</code></td></tr>
+            <tr><td><code>omnivoice</code> (sidecar backend)</td><td>Local Neural Sidecar</td><td><strong>Yes</strong></td><td>600+ language zero-shot cloning via Studio Engine, native <code>[whisper]…[/whisper]</code> / <code>[laugh]</code> / <code>[pause:350ms]</code> tags (CC-BY-NC weights)</td></tr>
           </tbody>
         </table>
       </div>
@@ -139,11 +182,14 @@
 
     <aside class="docs-toc">
       <div class="docs-toc-title">On this page</div>
+      <a href="#essentials-studio">Essentials &amp; Studio</a>
       <a href="#voice-cloning">Voice Cloning</a>
+      <a href="#emotion-tags">Emotion &amp; Watermark</a>
       <a href="#voice-design">Voice Design</a>
-      <a href="#dubbing">Dubbing &amp; Conversion</a>
+      <a href="#dubbing">Dubbing &amp; Batch</a>
+      <a href="#story-timeline">Story Timeline</a>
       <a href="#audiobooks">Audiobooks</a>
-      <a href="#models-settings">Models &amp; Setup</a>
+      <a href="#models-settings">Setup &amp; Security</a>
       <a href="#engines">Choosing an Engine</a>
     </aside>
   </div>

@@ -82,13 +82,16 @@
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/{id}/compose</code></td><td>Synthesize in-character speech.</td></tr>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices/profiles</code></td><td>List cloned voice profiles.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/clone</code></td><td>Zero-shot voice cloning (fails closed without cloning sidecar unless <code>allow_tone_match: true</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/fetch-url</code></td><td>Fetch reference audio from a validated public URL (SSRF-guarded against private/internal hosts).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/assess</code></td><td>Evaluate reference clip SNR, clipping, silence, and clarity.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/clean</code></td><td>Non-destructive rumble filter, silence trim, and peak normalization.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/verify</code></td><td>Verify biometric speaker similarity against a reference profile.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices/profiles/{id}</code></td><td>Inspect a cloned profile (<code>DELETE</code> removes profile).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/{id}/refine</code></td><td>Refine a cloned profile.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/compare</code></td><td>Compare two profiles.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/blend</code></td><td>Blend multiple profiles.</td></tr>
-          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voice-identities</code></td><td>List portable voice identities (<code>POST</code> register, <code>DELETE /{id}</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voice-identities</code></td><td>List portable voice identities (<code>POST</code> register).</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voice-identities/{id}</code></td><td>Get a voice identity (<code>DELETE</code> removes identity).</td></tr>
         </tbody>
       </table></div>
 
@@ -98,7 +101,8 @@
         <tbody>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/dub</code></td><td>Multi-speaker script dubbing.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/dub/stream</code></td><td>Streaming NDJSON dubbing with per-line progress &amp; cancel on disconnect.</td></tr>
-          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/video/mux</code></td><td>Streaming multipart FFmpeg mux: video + master voice-over + optional <code>mov_text</code> softsub MP4.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/batch</code></td><td>Batch render scripts or CSV rows into a named WAV ZIP + SRT bundle.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/video/mux</code></td><td>Streaming multipart FFmpeg mux: video + master voice-over + optional <code>mov_text</code> softsub MP4 (512 MB cap).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/refine</code></td><td>Strip verbal fillers &amp; refine text.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/pipeline/execute</code></td><td>Execute multi-stage audio pipeline.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/qa/ab-test</code></td><td>Run A/B synthesis quality comparison.</td></tr>
@@ -123,9 +127,13 @@
         <tbody>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/models</code></td><td>List active models.</td></tr>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/catalog/models</code></td><td>List catalog models &amp; install states.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/catalog/models/{id}</code></td><td>Inspect a catalog model (<code>DELETE</code> uninstalls local weights).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/catalog/models/{id}/install</code></td><td>Install catalog model weights.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/catalog/max-setup</code></td><td>Preview recommended hardware-matched max-setup plan.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/catalog/max-setup/install</code></td><td>Install recommended max setup.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/catalog/installs</code></td><td>List catalog install jobs (<code>GET /{id}</code> polls status).</td></tr>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/benchmark/results</code></td><td>List engine benchmark results (<code>POST /run</code> triggers run).</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voice-ci/profiles</code></td><td>List Voice CI baseline profiles (<code>POST</code> creates profile).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voice-ci/compare</code></td><td>Run Voice CI regression check.</td></tr>
         </tbody>
       </table></div>
@@ -156,10 +164,12 @@
         <tbody>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/health</code> / <code>/health/ready</code></td><td>Public liveness &amp; readiness probes.</td></tr>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/metrics</code></td><td>Public Prometheus metrics.</td></tr>
-          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/update</code></td><td>Check for updates (<code>POST /apply</code>, <code>POST /restart</code>).</td></tr>
-          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/runtimes</code></td><td>Host runtime diagnostics.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/update</code></td><td>Check for updates (<code>GET /v1/system/update/progress</code>, <code>POST /v1/system/update/apply</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/system/restart</code></td><td>Controlled server restart after update or config change.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/runtimes</code></td><td>Host runtime diagnostics (<code>POST /v1/system/runtimes/install</code>, <code>/install-native</code>).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/system/sidecar/start</code></td><td>Start optional neural sidecar.</td></tr>
-          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/setup-status</code></td><td>First-run wizard status &amp; provisioning routes.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/system/sidecar/prewarm</code></td><td>Prewarm idle-stopped neural sidecar in the background.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/system/setup-status</code></td><td>First-run setup status (<code>POST /v1/system/setup/config</code>, <code>/probe-python</code>, <code>/test-remote</code>, <code>/install</code>, <code>/cancel</code>, <code>GET /progress</code>).</td></tr>
         </tbody>
       </table></div>
 
@@ -167,7 +177,7 @@
       <div class="docs-table-wrap"><table class="docs-table">
         <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/workers</code></td><td>List registered workers.</td></tr>
+          <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/workers</code></td><td>List registered workers (<code>GET /{id}</code> inspects node).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/workers/register</code></td><td>Register a worker node.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/workers/{id}/heartbeat</code></td><td>Submit worker heartbeat.</td></tr>
           <tr><td><span class="docs-method docs-method-del">DEL</span></td><td><code>/v1/workers/{id}</code></td><td>Unregister worker node.</td></tr>

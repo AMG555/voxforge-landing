@@ -22,7 +22,7 @@
         "headline": "Self-Hosted TTS API for n8n Voice Automation",
         "description": "Automate multi-speaker podcasts and voice replies in n8n using VoxForge's Docker image and OpenAI-compatible endpoint.",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-30",
         "author": { "@type": "Organization", "name": "VoxForge" },
         "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://www.voxforge.run.place/assets/logo.png" } },
         "mainEntityOfPage": "https://www.voxforge.run.place/blog/self-hosted-tts-api-n8n-automation.html"
@@ -52,7 +52,9 @@
     <article class="article-body">
       <p>Automated content pipelines—daily news briefings, customer voice replies, and multi-speaker podcasts—burn through cloud TTS credits fast. Self-hosting <strong>VoxForge</strong> next to n8n replaces per-character billing with a single Docker container.</p>
       <h2>Run VoxForge in Docker</h2>
-      <pre><code>docker run -d --name voxforge -p 8080:8080 \
+      <pre><code>docker run -d --name voxforge -p 127.0.0.1:8080:8080 \
+  -e VOXFORGE_HOST=0.0.0.0 \
+  -e VOXFORGE_API_KEY=&lt;your-key&gt; \
   -v voxforge-data:/app/data \
   -v voxforge-models:/app/models \
   ghcr.io/amg555/voxforge:latest</code></pre>

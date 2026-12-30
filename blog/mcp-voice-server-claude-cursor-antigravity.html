@@ -20,9 +20,9 @@
       {
         "@type": "Article",
         "headline": "MCP Voice Server for Claude Desktop, Cursor, and Antigravity",
-        "description": "How to add 19 local speech synthesis, voice cloning, and transcription tools to AI agents using VoxForge MCP.",
+        "description": "How to add 34 local speech synthesis, voice cloning, and transcription tools to AI agents using VoxForge MCP.",
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-30",
         "author": { "@type": "Organization", "name": "VoxForge" },
         "publisher": { "@type": "Organization", "name": "VoxForge", "logo": { "@type": "ImageObject", "url": "https://www.voxforge.run.place/assets/logo.png" } },
         "mainEntityOfPage": "https://www.voxforge.run.place/blog/mcp-voice-server-claude-cursor-antigravity.html"
@@ -77,13 +77,17 @@
   }
 }</code></pre>
 
-      <h2>Available speech tools (19 total)</h2>
+      <h2>Available speech tools (34 total)</h2>
       <p>
-        Agents can call <code>synthesize_speech</code>, <code>clone_voice</code>, <code>refine_voice</code>,
-        <code>transcribe_audio</code>, <code>speech_to_speech</code>, <code>execute_pipeline</code>,
+        Agents can call 34 REST-parity tools including <code>synthesize_speech</code>, <code>clone_voice</code>,
+        <code>refine_voice</code>, <code>assess_reference_audio</code>, <code>clean_reference_audio</code>,
+        <code>verify_voice</code>, <code>blend_voice_profiles</code>, <code>design_voice</code>,
+        <code>transcribe_audio</code>, <code>speech_to_speech</code>, <code>dub_script</code>, <code>batch_render</code>,
+        <code>execute_pipeline</code>, <code>manage_jobs</code>, <code>manage_workers</code>,
         <code>manage_pronunciation</code>, <code>embed_watermark</code>, <code>verify_watermark</code>,
-        <code>list_voices</code>, <code>list_models</code>, <code>install_model</code>, and
-        <code>benchmark_engine</code>—alongside 4 resource streams and 2 prompts.
+        <code>voice_ci</code>, <code>run_ab_test</code>, <code>list_voices</code>, <code>list_models</code>,
+        <code>install_model</code>, and <code>benchmark_engine</code>—alongside 4 resource streams and 2 prompts.
+        See the full matrix in <a href="/docs/mcp.html">MCP Server Docs</a>.
       </p>
 
       <div class="article-cta">

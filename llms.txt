@@ -1,24 +1,25 @@
 # VoxForge
 
-> Open-source, local-first neural text-to-speech (TTS) and zero-shot voice cloning workstation built as a 15-crate Rust workspace and native Tauri v2 desktop app.
+> Open-source, local-first text-to-speech (TTS), zero-shot voice cloning, and video voice-over workstation built as a 15-crate Rust workspace and native Tauri v2 desktop app.
 
 - Website: https://www.voxforge.run.place/
 - Source: https://github.com/AMG555/VoxForge
 - Releases: https://github.com/AMG555/VoxForge/releases/latest
-- License: Apache-2.0 OR MIT
-- Version: 0.13.2
+- License: AGPL-3.0-only
+- Version: 0.14.22
 
 ## Key Capabilities
 - Zero-Python core startup with native Piper C++ / ONNX on CPU (AVX2/AVX-512)
-- Zero-shot voice cloning from 3-second reference audio via Qwen3-TTS
-- Multi-engine speech synthesis: Piper ONNX, Qwen3-TTS, Kokoro-82M, Chatterbox-Turbo, F5-TTS, OmniVoice, CosyVoice 3, Whisper ASR, and optional Edge-TTS
-- Drop-in OpenAI-compatible REST API (`POST /v1/audio/speech`) powered by Axum 0.8
-- Built-in 19-tool Model Context Protocol (MCP) server over `stdio` and Streamable HTTP (`POST /mcp`)
-- Visual DAG pipeline builder with crash-safe audiobook checkpoints (`resume.json`)
-- Two-pass EBU R128 broadcast DSP mastering (-16 LUFS target) and spread-spectrum acoustic watermarking (`0x5658`)
-- 23 native script auto-detection and 130+ BCP-47 locales
+- Calm **Essentials** mode for non-technical users and full **Studio** mode for power users
+- Story Timeline voice-over: non-destructive trim/split/undo, SRT/VTT import/export, synced video preview + filmstrip lane, ducked music bed SVG, pitch-preserving WSOLA `Fit`, BS.1770 LUFS (-14/-16/-23), VO/Bed stems, optional FFmpeg softsub MP4 export (`POST /v1/video/mux`)
+- Zero-shot voice cloning via optional Python sidecar (OmniVoice, Chatterbox-Turbo, CosyVoice, F5-TTS, gated Pocket TTS, Qwen3-TTS, isolated VoxCPM2) with fail-closed security unless `allow_tone_match: true`
+- Drop-in OpenAI-compatible REST API (`POST /v1/audio/speech`) powered by Axum 0.8, with automatic imperceptible spread-spectrum provenance watermarking (`VX` / `0x5658`, ~-49 dBFS, header `x-voxforge-watermark: v1-vx`; opt out with `VOXFORGE_AUTO_WATERMARK=0`)
+- Built-in **34-tool** Model Context Protocol (MCP) server over `stdio` and Streamable HTTP (`POST /mcp`)
+- Dubbing Studio (`POST /v1/audio/dub/stream` NDJSON progress), Audiobooks Studio (checkpoint/ZIP export), Visual DAG pipeline canvas
+- Security hardening: HTTP/WebSocket origin enforcement, per-process sidecar token auth, SSRF/path guards, fail-closed SHA-256 checksums in installers and updater
+- 23 native script auto-detection and 130+ BCP-47 locales (Edge-TTS cloud fallback with explicit first-use disclosure)
 
 ## Quick Start
 - Instant run: `npx github:AMG555/VoxForge`
-- Docker: `docker run -p 8080:8080 -v voxforge-data:/app/data ghcr.io/amg555/voxforge:latest`
+- Docker: `docker run -p 127.0.0.1:8080:8080 -e VOXFORGE_HOST=0.0.0.0 -e VOXFORGE_API_KEY=<your-key> -v voxforge-data:/app/data ghcr.io/amg555/voxforge:latest`
 - Cargo: `cargo run --bin voxforge`

@@ -33,7 +33,7 @@ jobs:
           import pathlib, re, sys
 
           ver = sys.argv[1]
-          files = [pathlib.Path("index.html"), *sorted(pathlib.Path("docs").glob("*.html"))]
+          files = [pathlib.Path("index.html"), pathlib.Path("llms.txt"), *sorted(pathlib.Path("docs").glob("*.html"))]
           changed = 0
           for p in files:
               if not p.exists():
@@ -41,6 +41,8 @@ jobs:
               orig = p.read_text(encoding="utf-8")
               updated = re.sub(r'(data-vf-version>)v?\d+\.\d+\.\d+(<)', rf'\g<1>v{ver}\g<2>', orig)
               updated = re.sub(r'("softwareVersion":\s*")\d+\.\d+\.\d+(")', rf'\g<1>{ver}\g<2>', updated)
+              if p.name == "llms.txt":
+                  updated = re.sub(r'(- Version:\s*)\d+\.\d+\.\d+', rf'\g<1>{ver}', updated)
               if updated != orig:
                   p.write_text(updated, encoding="utf-8")
                   changed += 1
@@ -58,6 +60,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html docs/*.html
+          git add index.html llms.txt docs/*.html
           git commit -m "chore: auto-sync static release version fallback"
           git push origin HEAD:main

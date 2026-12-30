@@ -16,7 +16,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.14.20</span></a>
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.14.22</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
       </nav>
@@ -35,7 +35,7 @@
         <a class="docs-nav-link" href="/docs/">Overview</a>
         <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
         <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
-        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (34 Tools)</a>
       </div>
       <div class="docs-nav-group">
         <div class="docs-nav-label">API Reference</div>
@@ -81,7 +81,10 @@
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices/{id}/export</code></td><td>Export a voice persona bundle.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/{id}/compose</code></td><td>Synthesize in-character speech.</td></tr>
           <tr><td><span class="docs-method docs-method-get">GET</span></td><td><code>/v1/voices/profiles</code></td><td>List cloned voice profiles.</td></tr>
-          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/clone</code></td><td>Zero-shot voice cloning.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/clone</code></td><td>Zero-shot voice cloning (fails closed without cloning sidecar unless <code>allow_tone_match: true</code>).</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/assess</code></td><td>Evaluate reference clip SNR, clipping, silence, and clarity.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/clean</code></td><td>Non-destructive rumble filter, silence trim, and peak normalization.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/verify</code></td><td>Verify biometric speaker similarity against a reference profile.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/{id}/refine</code></td><td>Refine a cloned profile.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/compare</code></td><td>Compare two profiles.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/voices/profiles/blend</code></td><td>Blend multiple profiles.</td></tr>
@@ -94,6 +97,8 @@
         <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
         <tbody>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/dub</code></td><td>Multi-speaker script dubbing.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/dub/stream</code></td><td>Streaming NDJSON dubbing with per-line progress &amp; cancel on disconnect.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/video/mux</code></td><td>Streaming multipart FFmpeg mux: video + master voice-over + optional <code>mov_text</code> softsub MP4.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/refine</code></td><td>Strip verbal fillers &amp; refine text.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/pipeline/execute</code></td><td>Execute multi-stage audio pipeline.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/qa/ab-test</code></td><td>Run A/B synthesis quality comparison.</td></tr>
@@ -108,6 +113,7 @@
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/checkpoint</code></td><td>Create a checkpoint.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/parse-manuscript</code></td><td>Parse manuscript into chapters.</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/{id}/resume</code></td><td>Resume job from checkpoint.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/jobs/{id}/complete</code></td><td>Authoritatively mark browser-rendered audiobook chapter checkpoint complete.</td></tr>
         </tbody>
       </table></div>
 
@@ -139,7 +145,7 @@
       <div class="docs-table-wrap"><table class="docs-table">
         <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/watermark</code></td><td>Embed provenance watermark.</td></tr>
+          <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/watermark</code></td><td>Embed provenance watermark (<code>POST /v1/audio/speech</code> auto-embeds <code>VX</code> / <code>0x5658</code> unless <code>VOXFORGE_AUTO_WATERMARK=0</code>).</td></tr>
           <tr><td><span class="docs-method docs-method-post">POST</span></td><td><code>/v1/audio/verify-watermark</code></td><td>Verify provenance watermark.</td></tr>
         </tbody>
       </table></div>

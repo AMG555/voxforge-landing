@@ -50,7 +50,7 @@
     npx: "npx github:AMG555/VoxForge",
     ps: "irm https://raw.githubusercontent.com/AMG555/VoxForge/main/scripts/install.ps1 | iex",
     sh: "curl -fsSL https://raw.githubusercontent.com/AMG555/VoxForge/main/scripts/install.sh | sh",
-    docker: "docker run -p 8080:8080 -v voxforge-data:/app/data ghcr.io/amg555/voxforge:latest",
+    docker: "docker run -p 127.0.0.1:8080:8080 -e VOXFORGE_HOST=0.0.0.0 -e VOXFORGE_API_KEY=<your-key> -v voxforge-data:/app/data ghcr.io/amg555/voxforge:latest",
     cargo: "git clone https://github.com/AMG555/VoxForge.git && cd VoxForge && cargo run --bin voxforge",
   };
   const installOut = document.querySelector("[data-install-text]");
@@ -88,12 +88,16 @@
       caption: "Searchable voice roster, auto-detect language bar across 130+ BCP-47 locales, and single primary synthesis action captured on Windows 11.",
     },
     {
-      title: "Model Catalog — Local Runtimes & SHA-256 Verified Weights",
-      caption: "Hardware fit telemetry, quality filters, and digest-backed Verified badges for every downloadable runtime.",
+      title: "Essentials Mode — Calm Interface for Everyday Users",
+      caption: "Plain-English layout hiding diagnostics, ports, and mixing jargon. Switch to Studio anytime for full controls.",
     },
     {
-      title: "Qwen3-TTS — Cloned Synthesis & Broadcast DSP Mastering",
-      caption: "Completed zero-shot cloned synthesis run with cross-lingual script routing and broadcast mastering.",
+      title: "Story Timeline — Voice-Over, Video Filmstrip & Ducked Music Bed",
+      caption: "Non-destructive clip editing with SRT/VTT captions, live ducking SVG curve, pitch-preserving WSOLA Fit, stems, and optional FFmpeg MP4 export.",
+    },
+    {
+      title: "Model Catalog — Local Runtimes & SHA-256 Verified Weights",
+      caption: "Hardware fit telemetry, quality filters, and digest-backed Verified badges for every downloadable runtime.",
     },
     {
       title: "Hardware Inspector — CPU / GPU Telemetry & Readiness",
@@ -207,7 +211,7 @@
     const labelMap = { windows: "Windows", macos: "macOS", linux: "Linux" };
     if (osCta && labelMap[os]) {
       const verSpan = osCta.querySelector("[data-vf-version]");
-      const ver = verSpan ? verSpan.textContent : "v0.14.0";
+      const ver = verSpan ? verSpan.textContent : "v0.14.22";
       osCta.textContent = `Download for ${labelMap[os]} `;
       const badge = document.createElement("span");
       badge.setAttribute("data-vf-version", "");

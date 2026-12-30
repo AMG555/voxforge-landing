@@ -16,7 +16,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.14.20</span></a>
+      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="24" height="24"><span>VoxForge</span><span class="brand-tag" data-vf-version>v0.14.22</span></a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/#workflows">Workflows</a><a href="/#engines">Engines</a><a href="/docs/">Docs</a><a href="/docs/api-reference.html">API</a><a href="/docs/mcp.html">MCP</a><a href="/#downloads">Downloads</a>
       </nav>
@@ -35,7 +35,7 @@
         <a class="docs-nav-link" href="/docs/">Overview</a>
         <a class="docs-nav-link" href="/docs/quickstart.html">Quickstart</a>
         <a class="docs-nav-link" href="/docs/local-api.html">Local API &amp; Streaming</a>
-        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (19 Tools)</a>
+        <a class="docs-nav-link" href="/docs/mcp.html">MCP Server (34 Tools)</a>
       </div>
       <div class="docs-nav-group">
         <div class="docs-nav-label">Guides</div>
@@ -94,11 +94,11 @@
         <li><strong>Text refinement:</strong> <code>POST /v1/audio/refine</code> strips verbal fillers and artifacts before synthesis.</li>
       </ul>
 
-      <h2 id="audiobooks">Audiobooks &amp; Long-Form</h2>
+      <h2 id="audiobooks">Story Timeline, Voice-Over &amp; Audiobooks</h2>
       <ul>
-        <li>Parse raw manuscripts into chapters with <code>POST /v1/jobs/parse-manuscript</code> (MCP: <code>parse_manuscript</code>).</li>
-        <li>Checkpoint progress with <code>POST /v1/jobs/checkpoint</code> and list saved checkpoints with <code>GET /v1/jobs/checkpoints</code>.</li>
-        <li>Resume interrupted jobs cleanly via <code>POST /v1/jobs/{id}/resume</code>.</li>
+        <li><strong>Essentials vs Studio Mode:</strong> new users land in calm <strong>Essentials</strong> mode (plain-English Voice Lab, 1-screen <em>Create a voice</em>, 3-card setup, simplified Voice-Over); toggle <strong>Studio</strong> anytime for full controls.</li>
+        <li><strong>Story Timeline Voice-Over:</strong> non-destructive trim/split/duplicate/undo, synced local <code>&lt;video&gt;</code> preview with filmstrip scrubbing, music-bed ducking SVG + loop, pitch-preserving WSOLA <code>Fit</code>, SRT/VTT import/export, BS.1770 LUFS (-14/-16/-23), VO/Bed stem WAVs, and optional FFmpeg softsub MP4 export (<code>POST /v1/video/mux</code>).</li>
+        <li>Parse raw manuscripts into chapters with <code>POST /v1/jobs/parse-manuscript</code> (MCP: <code>parse_manuscript</code>), checkpoint with <code>POST /v1/jobs/checkpoint</code> / <code>POST /v1/jobs/{id}/complete</code>, and resume via <code>POST /v1/jobs/{id}/resume</code>.</li>
       </ul>
 
       <h2 id="models-settings">Models &amp; Runtime Setup</h2>
@@ -126,7 +126,7 @@
             <tr><td><code>edge-tts</code></td><td>Cloud Relay</td><td>No</td><td>130+ BCP-47 locales, instant setup</td></tr>
             <tr><td><code>piper</code></td><td>Local ONNX / C++</td><td>No</td><td>Fastest offline CPU synthesis, zero Python</td></tr>
             <tr><td><code>kokoro-82m</code></td><td>Local Neural</td><td>No</td><td>High-quality local English/multilingual</td></tr>
-            <tr><td><code>qwen3-tts</code></td><td>Local Hybrid / Sidecar</td><td><strong>Yes</strong></td><td>Zero-shot cloning, 23-script cross-lingual routing</td></tr>
+            <tr><td><code>qwen3-tts</code> / <code>studio-engine</code></td><td>Local Hybrid / Sidecar</td><td><strong>Yes</strong></td><td>VoxForge Studio Engine router (OmniVoice, F5-TTS, Chatterbox, Qwen3-TTS, etc.); fails closed unless opted in</td></tr>
           </tbody>
         </table>
       </div>

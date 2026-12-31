@@ -10,8 +10,8 @@
 
 ## Key Capabilities
 - Zero-Python core startup with native Piper C++ / ONNX on CPU (AVX2/AVX-512)
-- Calm **Essentials** mode for non-technical users and full **Studio** mode for power users
-- Story Timeline voice-over: non-destructive trim/split/undo, SRT/VTT import/export, synced video preview + filmstrip lane, ducked music bed SVG, pitch-preserving WSOLA `Fit`, BS.1770 LUFS (-14/-16/-23), VO/Bed stems, optional FFmpeg softsub MP4 export (`POST /v1/video/mux`)
+- Calm **Simple** mode for non-technical users and full **Pro** mode (pinned in bottom-left sidebar footer) for power users
+- Story Timeline DAW & voice-over: adaptive ruler, Fit zoom (10–240 px/s, Ctrl/Cmd+Wheel), magnetic snap + Alt bypass, loop region, markers/chapters export, cross-track drag, per-clip gain dB & fade-in/out, track lock, ripple delete, non-destructive trim/split/undo, SRT/VTT import/export, synced video preview + filmstrip lane, ducked music bed SVG, pitch-preserving WSOLA `Fit`, BS.1770 LUFS (-14/-16/-23), VO/Bed stems, optional FFmpeg softsub MP4 export (`POST /v1/video/mux`)
 - Zero-shot voice cloning via optional Python sidecar (OmniVoice, Chatterbox-Turbo, CosyVoice, F5-TTS, gated Pocket TTS, Qwen3-TTS, isolated VoxCPM2) with fail-closed security unless `allow_tone_match: true`
 - Drop-in OpenAI-compatible REST API (`POST /v1/audio/speech`) powered by Axum 0.8, with automatic imperceptible spread-spectrum provenance watermarking (`VX` / `0x5658`, ~-49 dBFS, header `x-voxforge-watermark: v1-vx`; opt out with `VOXFORGE_AUTO_WATERMARK=0`)
 - Built-in **34-tool** Model Context Protocol (MCP) server over `stdio` and Streamable HTTP (`POST /mcp`)

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VoxForge — Free Local AI Voice Cloning, TTS &amp; Voice-Over Studio</title>
-  <meta name="description" content="Turn text into natural speech on your own computer — free, private, no account. Clone voices, build multi-speaker stories or video voice-overs, switch between calm Essentials and full Studio modes. Native Rust + Tauri v2, zero Python required for core runtime.">
-  <meta name="keywords" content="VoxForge, rust tts, rust text to speech, tauri v2 desktop app, axum audio server, local text to speech, open source voice cloning, zero-shot voice cloning, video voice-over, story timeline, neural TTS desktop app, ElevenLabs alternative, Rust TTS server, OpenAI TTS compatible API, MCP voice server, 34-tool MCP, Piper ONNX, Pocket TTS, OmniVoice, Kokoro TTS, Qwen3-TTS, Essentials mode">
+  <meta name="description" content="Turn text into natural speech on your own computer — free, private, no account. Clone voices, build multi-speaker stories or video voice-overs, switch between calm Simple and full Pro modes. Native Rust + Tauri v2, zero Python required for core runtime.">
+  <meta name="keywords" content="VoxForge, rust tts, rust text to speech, tauri v2 desktop app, axum audio server, local text to speech, open source voice cloning, zero-shot voice cloning, video voice-over, story timeline, neural TTS desktop app, ElevenLabs alternative, Rust TTS server, OpenAI TTS compatible API, MCP voice server, 34-tool MCP, Piper ONNX, Pocket TTS, OmniVoice, Kokoro TTS, Qwen3-TTS, Simple mode">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="google-site-verification" content="V9gL4J_skyiUn_1l9brXj6mXk-f8ldmtlko7dArSmMI">
@@ -21,7 +21,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VoxForge">
   <meta property="og:title" content="VoxForge — Free Local AI Voice Cloning, TTS &amp; Voice-Over Studio">
-  <meta property="og:description" content="Turn text into natural speech on your own computer — free, private, no account. Clone voices, build multi-speaker stories or video voice-overs with Essentials and Studio modes.">
+  <meta property="og:description" content="Turn text into natural speech on your own computer — free, private, no account. Clone voices, build multi-speaker stories or video voice-overs with Simple and Pro modes.">
   <meta property="og:url" content="https://www.voxforge.run.place/">
   <meta property="og:image" content="https://www.voxforge.run.place/assets/screenshots/voice-lab.png">
   <meta property="og:image:alt" content="VoxForge Voice Lab studio console showing voice roster and language auto-detection">
@@ -30,7 +30,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VoxForge — Free Local AI Voice Cloning, TTS &amp; Voice-Over Studio">
-  <meta name="twitter:description" content="Turn text into natural speech on your own computer — free, private, no account. Clone voices, build multi-speaker stories or video voice-overs with Essentials and Studio modes.">
+  <meta name="twitter:description" content="Turn text into natural speech on your own computer — free, private, no account. Clone voices, build multi-speaker stories or video voice-overs with Simple and Pro modes.">
   <meta name="twitter:image" content="https://www.voxforge.run.place/assets/screenshots/voice-lab.png">
 
   <!-- Fonts -->
@@ -72,15 +72,15 @@
         "url": "https://www.voxforge.run.place/",
         "downloadUrl": "https://github.com/AMG555/VoxForge/releases/latest",
         "screenshot": "https://www.voxforge.run.place/assets/screenshots/voice-lab.png",
-        "description": "Free, local-first Rust + Tauri v2 speech studio with zero-shot voice cloning, Story Timeline voice-over & MP4 export, Essentials & Studio modes, OpenAI-compatible API, and a 34-tool MCP server.",
+        "description": "Free, local-first Rust + Tauri v2 speech studio with zero-shot voice cloning, Story Timeline voice-over & MP4 export, Simple & Pro modes, OpenAI-compatible API, and a 34-tool MCP server.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
         "featureList": [
-          "Essentials mode for non-technical users and full Studio workbench mode",
-          "Story Timeline voice-over with synced video preview, filmstrip scrubbing, ducked music bed, WSOLA Fit, SRT/VTT captions, and optional FFmpeg softsub MP4 export",
+          "Simple mode for non-technical users and full Pro mode anchored in the sidebar footer",
+          "DAW-parity Story Timeline voice-over with adaptive ruler, Fit zoom, magnetic snap, loop region, markers/chapters, per-clip gain dB & fades, track lock, ripple delete, synced video preview, ducked music bed, WSOLA Fit, SRT/VTT captions, and optional FFmpeg softsub MP4 export",
           "Zero-shot voice cloning via optional neural sidecar (OmniVoice, Chatterbox-Turbo, CosyVoice, F5-TTS, Pocket TTS, Qwen3-TTS, isolated VoxCPM2) with fail-closed security",
           "OpenAI-compatible /v1/audio/speech REST API with automatic spread-spectrum provenance watermarking (VX / 0x5658)",
           "34-tool Model Context Protocol (MCP) server over stdio and Streamable HTTP",
@@ -201,7 +201,7 @@
           <h1>Turn text into natural speech on <span class="accent-grad">your own computer.</span></h1>
           <p class="hero-sub">
             Free, private, no account required. Clone a voice from a short clip, build multi-speaker
-            stories or video voice-overs, and switch between calm <strong>Essentials</strong> mode and full <strong>Studio</strong> controls.
+            stories or video voice-overs, and switch between calm <strong>Simple</strong> mode and full <strong>Pro</strong> controls.
           </p>
 
           <div class="hero-cta-row">
@@ -246,7 +246,7 @@
         <div id="studio" class="studio-showcase" data-showcase>
           <div class="showcase-tabs" role="tablist" aria-label="VoxForge studio views">
             <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true" data-shot="0">Voice Lab</button>
-            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-shot="1">Essentials Mode</button>
+            <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-shot="1">Simple Mode</button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-shot="2">Story Timeline</button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-shot="3">Model Catalog</button>
             <button class="showcase-tab" type="button" role="tab" aria-selected="false" data-shot="4">Hardware Inspector</button>
@@ -260,7 +260,7 @@
             </div>
             <div class="studio-stage">
               <img class="is-active" src="/assets/screenshots/voice-lab.png" data-shot-panel="0" alt="VoxForge Voice Lab showing searchable voice roster, auto-detect language selector, and primary synthesis console" width="1280" height="860" loading="eager">
-              <img src="/assets/screenshots/essentials-mode.png" data-shot-panel="1" alt="VoxForge Essentials mode showing simplified calm voice interface for non-technical users" width="1280" height="860" loading="lazy">
+              <img src="/assets/screenshots/essentials-mode.png" data-shot-panel="1" alt="VoxForge Simple mode showing simplified calm voice interface for non-technical users" width="1280" height="860" loading="lazy">
               <img src="/assets/screenshots/story-timeline.png" data-shot-panel="2" alt="VoxForge Story Timeline with Voice-Over panel, video preview, music bed ducking curve, and WSOLA Fit controls" width="1280" height="860" loading="lazy">
               <img src="/assets/screenshots/catalog.png" data-shot-panel="3" alt="VoxForge Model Catalog showing local runtimes, hardware fit filters, and SHA-256 verified badges" width="1280" height="860" loading="lazy">
               <img src="/assets/screenshots/hardware-inspector.png" data-shot-panel="4" alt="VoxForge Hardware Inspector displaying CPU instruction sets, GPU acceleration, and runtime readiness" width="1280" height="860" loading="lazy">
@@ -279,7 +279,7 @@
             <div class="studio-stage">
               <video controls autoplay muted loop playsinline preload="auto" poster="/assets/demo-poster.png" style="display:block; width:100%; height:auto; background:#08080a;">
                 <source src="/assets/demo.mp4" type="video/mp4">
-                <img src="/assets/demo.gif" alt="VoxForge v0.14.22 motion graphics demo: Essentials to Studio morph, GPU cloning pipeline, Story Timeline ducking, 23 scripts, 34-tool MCP, and VX watermark" width="760" height="428">
+                <img src="/assets/demo.gif" alt="VoxForge v0.14.23 motion graphics demo: Simple to Pro mode workflow, GPU cloning pipeline, Story Timeline ducking, 23 scripts, 34-tool MCP, and VX watermark" width="760" height="428">
               </video>
             </div>
             <figcaption class="frame-caption">
@@ -375,16 +375,16 @@
             <div class="wf-meta"><span>POST /v1/voices/profiles/blend</span><span class="wf-arrow">Guide →</span></div>
           </a>
 
-          <a class="act-card" href="/docs/guides.html#audiobooks">
+          <a class="act-card" href="/docs/guides.html#story-timeline">
             <div class="wf-head">
               <span class="wf-num">04</span>
-              <span class="wf-tag">Voice-Over</span>
+              <span class="wf-tag">DAW &amp; Voice-Over</span>
             </div>
             <h3>Story Timeline &amp; MP4 Export</h3>
             <p>
-              Non-destructive trim/split/undo timeline with synced local video preview, filmstrip scrubbing,
-              ducked music bed SVG curve, pitch-preserving WSOLA <code>Fit</code>, SRT/VTT captions, stem WAVs,
-              and optional FFmpeg softsub MP4 export.
+              DAW-parity timeline with adaptive ruler, Fit zoom, magnetic snap, loop region, markers/chapters,
+              per-clip gain dB &amp; fades, cross-track drag, track lock, ripple delete, synced local video preview,
+              ducked music bed SVG, WSOLA <code>Fit</code>, SRT/VTT captions, stems, and optional FFmpeg softsub MP4 export.
             </p>
             <div class="wf-meta"><span>POST /v1/video/mux</span><span class="wf-arrow">Guide →</span></div>
           </a>
@@ -402,18 +402,18 @@
             <div class="wf-meta"><span>x-voxforge-watermark: v1-vx</span><span class="wf-arrow">Details →</span></div>
           </a>
 
-          <a class="act-card" href="/docs/guides.html#engines">
+          <a class="act-card" href="/docs/guides.html#essentials-studio">
             <div class="wf-head">
               <span class="wf-num">06</span>
               <span class="wf-tag">2 Modes</span>
             </div>
-            <h3>Essentials &amp; Studio Modes</h3>
+            <h3>Simple &amp; Pro Modes</h3>
             <p>
-              New users land in calm <strong>Essentials</strong> mode — plain-English controls, 3-card feature
-              setup, and a 1-screen voice creator. Toggle <strong>Studio</strong> anytime for full DSP,
-              pipelines, dubbing, hardware telemetry, and 130+ locale tools.
+              New users land in calm <strong>Simple</strong> mode — plain-English controls, 3-card feature
+              setup, and a 1-screen voice creator. Switch to <strong>Pro</strong> in the bottom-left sidebar footer anytime
+              for Canvas, Workflows, DAW mixing, hardware telemetry, and 130+ locale tools.
             </p>
-            <div class="wf-meta"><span>23 scripts · 130+ locales</span><span class="wf-arrow">Engines →</span></div>
+            <div class="wf-meta"><span>23 scripts · 130+ locales</span><span class="wf-arrow">Guide →</span></div>
           </a>
 
           <a class="act-card span-3" href="/docs/mcp.html">
@@ -816,7 +816,7 @@ fs.writeFileSync("speech.wav", Buffer.from(await audio.arrayBuffer()));</code></
             <div class="faq-a" id="faq-5" hidden>
               Yes. VoxForge ships with a built-in Model Context Protocol (MCP) server over <code>stdio</code> and
               Streamable HTTP (<code>POST /mcp</code>) exposing 34 speech tools, 4 resource streams, and 2 prompts.
-              Use the 1-click Connect Apps export in Studio mode or run <code>npx -y github:AMG555/VoxForge mcp</code>.
+              Use the 1-click Connect Apps export in Pro mode or run <code>npx -y github:AMG555/VoxForge mcp</code>.
             </div>
           </div>
         </div>

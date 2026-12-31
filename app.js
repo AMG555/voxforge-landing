@@ -88,12 +88,12 @@
       caption: "Searchable voice roster, auto-detect language bar across 130+ BCP-47 locales, and single primary synthesis action captured on Windows 11.",
     },
     {
-      title: "Essentials Mode — Calm Interface for Everyday Users",
-      caption: "Plain-English layout hiding diagnostics, ports, and mixing jargon. Switch to Studio anytime for full controls.",
+      title: "Simple Mode — Calm Interface for Everyday Users",
+      caption: "Focused layout hiding diagnostics, ports, and mixing jargon. Switch to Pro anytime in the bottom-left sidebar footer for full controls.",
     },
     {
-      title: "Story Timeline — Voice-Over, Video Filmstrip & Ducked Music Bed",
-      caption: "Non-destructive clip editing with SRT/VTT captions, live ducking SVG curve, pitch-preserving WSOLA Fit, stems, and optional FFmpeg MP4 export.",
+      title: "Story Timeline — DAW Editing, Video Filmstrip & Ducked Music Bed",
+      caption: "Adaptive ruler, Fit zoom, magnetic snap, loop region, markers/chapters, per-clip gain & fades, track lock, ripple delete, SRT/VTT captions, WSOLA Fit, stems, and optional FFmpeg MP4 export.",
     },
     {
       title: "Model Catalog — Local Runtimes & SHA-256 Verified Weights",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Studio Guides — VoxForge Docs</title>
-  <meta name="description" content="Step-by-step guides for Essentials and Studio modes, zero-shot voice cloning, emotion tags, auto-watermarking, dubbing, Story Timeline voice-over, audiobooks, sidecar setup, and choosing a TTS engine.">
+  <meta name="description" content="Step-by-step guides for Simple and Pro modes, zero-shot voice cloning, emotion tags, auto-watermarking, dubbing, Story Timeline DAW voice-over, audiobooks, sidecar setup, and choosing a TTS engine.">
   <link rel="canonical" href="https://www.voxforge.run.place/docs/guides.html">
   <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
       </div>
       <div class="docs-nav-group">
         <div class="docs-nav-label">Guides</div>
-        <a class="docs-nav-link" href="#essentials-studio">Essentials &amp; Studio Mode</a>
+        <a class="docs-nav-link" href="#essentials-studio">Simple &amp; Pro Modes</a>
         <a class="docs-nav-link active" href="#voice-cloning">Voice Cloning</a>
         <a class="docs-nav-link" href="#emotion-tags">Emotion &amp; Watermarking</a>
         <a class="docs-nav-link" href="#voice-design">Voice Design &amp; Blending</a>
@@ -60,17 +60,17 @@
       <h1>Studio Guides</h1>
       <p class="docs-lead">End-to-end operator workflows for every major feature inside VoxForge Desktop and the local API.</p>
 
-      <h2 id="essentials-studio">Essentials vs Studio Mode</h2>
-      <p>New desktop users land in <strong>Essentials</strong> mode — a calm, plain-English interface built for fast day-to-day narration without exposing Python paths, ports, or rack parameters. Toggle <strong>Studio</strong> in the top bar anytime to unlock full diagnostics, QA, and mastering controls.</p>
+      <h2 id="essentials-studio">Simple vs Pro Mode</h2>
+      <p>New desktop users land in <strong>Simple</strong> mode (formerly Essentials) — a calm, plain-English interface built for fast day-to-day narration without exposing Python paths, ports, or rack parameters. Switch to <strong>Pro</strong> anytime from the pinned <strong>View: Simple | Pro</strong> control in the bottom-left sidebar footer (or click <strong>Unlock 4 Pro tools</strong>) to reveal Canvas, Workflows, Hardware, QA Lab, DAW mixing, and diagnostics.</p>
       <figure class="docs-figure">
-        <div class="docs-figure-bar"><span>Essentials Mode — Plain-English Voice Lab</span><span>/assets/screenshots/essentials-mode.png</span></div>
-        <img src="/assets/screenshots/essentials-mode.png" alt="VoxForge Essentials mode showing simplified Voice Lab and controls" loading="lazy">
-        <figcaption>Essentials mode hides advanced chrome (API Docs, Connect Apps, technical status codes, and engine badges) while keeping full synthesis quality.</figcaption>
+        <div class="docs-figure-bar"><span>Simple Mode — Plain-English Voice Lab</span><span>/assets/screenshots/essentials-mode.png</span></div>
+        <img src="/assets/screenshots/essentials-mode.png" alt="VoxForge Simple mode showing simplified Voice Lab and controls" loading="lazy">
+        <figcaption>Simple mode hides advanced chrome (API Docs, Connect Apps, technical status codes, and engine badges) while keeping full synthesis quality.</figcaption>
       </figure>
       <ul>
         <li><strong>Voice Lab:</strong> plain status labels (<code>Cloning not started</code> / <code>Preparing cloning…</code> / <code>Ready</code>), widened quality pills (<code>Fast</code> / <code>Balanced</code> / <code>High quality</code>), language and installed-model filters, and favorite voices.</li>
         <li><strong>Create a voice:</strong> streamlined 1-screen modal for recording or uploading a clean clip without URL/multi-clip/DSP jargon.</li>
-        <li><strong>Model Catalog:</strong> 3 clear cards (<code>Online voices</code>, <code>Private offline voices</code>, <code>Voice cloning</code>) with a one-click link to browse the full Studio catalog.</li>
+        <li><strong>Model Catalog:</strong> 3 clear cards (<code>Online voices</code>, <code>Private offline voices</code>, <code>Voice cloning</code>) with a single <code>Switch to Pro mode</code> action for full model specs, licenses, and disk sizes.</li>
         <li><strong>Voice-Over &amp; Audiobooks:</strong> simplified controls for video preview, music volume &amp; ducking, captions import, MP4 export, and clean empty states.</li>
       </ul>
 
@@ -79,7 +79,7 @@
       <figure class="docs-figure">
         <div class="docs-figure-bar"><span>Voice Lab — Studio Console</span><span>/assets/screenshots/voice-lab.png</span></div>
         <img src="/assets/screenshots/voice-lab.png" alt="VoxForge Voice Lab showing voice roster, language auto-detection, and synthesis console" loading="lazy">
-        <figcaption>Studio mode Voice Lab with searchable voice roster, language/installed-model filters, automatic 23-script detection across 130+ BCP-47 locales (and 600+ language selectors), and single-action synthesis.</figcaption>
+        <figcaption>Pro mode Voice Lab with searchable voice roster, language/installed-model filters, automatic 23-script detection across 130+ BCP-47 locales (and 600+ language selectors), and single-action synthesis.</figcaption>
       </figure>
       <ol>
         <li>Assess signal quality (SNR, clipping, silence, clarity) via <code>POST /v1/voices/assess</code> or <code>POST /v1/audio/check</code>.</li>
@@ -129,6 +129,8 @@
         <figcaption>Persistent multi-character timeline with clip trim/split/duplicate/undo, cached takes, and optional video voice-over strip.</figcaption>
       </figure>
       <ul>
+        <li><strong>DAW editing controls (Pro mode):</strong> adaptive time ruler with marker rail, wide zoom (<code>10–240 px/s</code>, <code>Fit</code>, <code>Ctrl/Cmd+Wheel</code>), magnetic snap (<code>Off</code> / <code>0.1s</code> / <code>0.5s</code> / <code>1s</code> + clip edges/playhead/markers; hold <code>Alt</code> to bypass), loop region (<code>L</code>, <code>[</code>/<code>]</code>), markers &amp; chapter export (<code>M</code>), cross-track vertical dragging, track lock/unlock guards, and ripple delete (<code>Shift+Del</code>).</li>
+        <li><strong>Per-clip gain &amp; fades:</strong> non-destructive clip <code>gainDb</code> (<code>-24</code> to <code>+12 dB</code>) and <code>fadeInSec</code>/<code>fadeOutSec</code> envelopes applied in audition, master WAV mix, and VO stem export without re-synthesizing cached clips, plus context-menu smooth fade presets.</li>
         <li><strong>Non-destructive clip editing:</strong> trim, split, duplicate, reorder, undo/redo, and preserve rendered clip audio across sessions.</li>
         <li><strong>Synced video preview &amp; filmstrip:</strong> load a local video file directly in the browser with frame filmstrip scrubbing (no upload required).</li>
         <li><strong>Music bed &amp; ducking:</strong> add background music with looping and automatic ducking under speech (visualized via live ducking envelope SVG).</li>
@@ -149,7 +151,7 @@
         <figcaption>Model Catalog displaying local runtime availability, hardware-fit filters, and SHA-256 digest-backed Verified badges.</figcaption>
       </figure>
       <ul>
-        <li><strong>Three-tier First-Run Setup:</strong> <strong>Quick Start (No Setup)</strong> for built-in zero-download voices, <strong>Offline Studio Voices</strong> (isolated Python 3.11 with Kokoro-82M, Piper ONNX &amp; Whisper), and <strong>Full Voice Cloning</strong> (adds OmniVoice 600+ language cloning &amp; Demucs vocal isolation; requires CC-BY-NC non-commercial weight confirmation).</li>
+        <li><strong>Three-tier First-Run Setup:</strong> <strong>Quick Start (No Setup)</strong> for built-in zero-download voices, <strong>Offline Neural Voices</strong> (isolated Python 3.11 with Kokoro-82M, Piper ONNX &amp; Whisper), and <strong>Full Voice Cloning</strong> (adds OmniVoice 600+ language cloning &amp; Demucs vocal isolation; requires CC-BY-NC non-commercial weight confirmation).</li>
         <li><strong>Model catalog API:</strong> <code>GET /v1/catalog/models</code>, install via <code>POST /v1/catalog/models/{id}/install</code>, preview/run hardware-matched installs via <code>GET /v1/catalog/max-setup</code> &amp; <code>POST /v1/catalog/max-setup/install</code>.</li>
         <li><strong>Supervised sidecar lifecycle:</strong> starts lazily on demand, warms in the background via <code>POST /v1/system/sidecar/prewarm</code>, stops automatically after <code>VOXFORGE_SIDECAR_IDLE_TTL_SECS</code> (default <code>300</code>s; set <code>0</code> to disable or <code>VOXFORGE_SIDECAR_KEEP_WARM=1</code> to keep resident), checks <code>/health</code> <code>script_hash</code> to replace stale sidecars, and uses a Windows WinError 448 hardlink fallback resolver across Hugging Face loaders.</li>
         <li><strong>Security defaults:</strong> loopback-only bind unless <code>VOXFORGE_HOST=0.0.0.0</code> + <code>VOXFORGE_API_KEY</code>, CSRF blocking on cross-origin mutations, SSRF guards on <code>POST /v1/voices/fetch-url</code>, constant-time API key checks (<code>Authorization: Bearer</code> or <code>x-api-key</code>; query-string secrets rejected), and SHA-256 verified self-updates (<code>GET /v1/system/update</code>, <code>POST /v1/system/update/apply</code>).</li>
@@ -182,7 +184,7 @@
 
     <aside class="docs-toc">
       <div class="docs-toc-title">On this page</div>
-      <a href="#essentials-studio">Essentials &amp; Studio</a>
+      <a href="#essentials-studio">Simple &amp; Pro</a>
       <a href="#voice-cloning">Voice Cloning</a>
       <a href="#emotion-tags">Emotion &amp; Watermark</a>
       <a href="#voice-design">Voice Design</a>

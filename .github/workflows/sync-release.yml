@@ -17,13 +17,32 @@ jobs:
 
       - name: Fetch latest VoxForge release and update static fallbacks
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="$(curl -fsSL -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/AMG555/VoxForge/releases/latest" \
-            | jq -r '.tag_name // empty')"
+          TAG=""
+          API_BODY=""
+          if API_BODY="$(curl -fsSL --retry 2 --retry-delay 2 \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/AMG555/VoxForge/releases/latest")"; then
+            TAG="$(printf '%s' "$API_BODY" | jq -r '.tag_name // empty')"
+          else
+            echo "GitHub API lookup failed; falling back to releases/latest redirect."
+          fi
+
           if [[ -z "$TAG" ]]; then
-            echo "Could not resolve latest tag; exiting."
+            FINAL_URL="$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+              "https://github.com/AMG555/VoxForge/releases/latest" || true)"
+            if [[ "$FINAL_URL" == */releases/tag/* ]]; then
+              TAG="${FINAL_URL##*/releases/tag/}"
+            fi
+          fi
+
+          if [[ ! "$TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Could not resolve a valid semver release tag (got: '${TAG}'); exiting without changes."
             exit 0
           fi
           VER="${TAG#v}"

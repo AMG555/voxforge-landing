@@ -6,7 +6,7 @@
 - Source: https://github.com/AMG555/VoxForge
 - Releases: https://github.com/AMG555/VoxForge/releases/latest
 - License: AGPL-3.0-only
-- Version: 0.14.28
+- Version: 0.14.29
 
 ## Key Capabilities
 - Zero-Python core startup with native Piper C++ / ONNX on CPU (AVX2/AVX-512)
